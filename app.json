@@ -37,6 +37,13 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "23227837-8ac4-4eb6-b0d6-546d81eb6231"
+      }
+    },
+    "owner": "payam-yektamaram"
   }
 }

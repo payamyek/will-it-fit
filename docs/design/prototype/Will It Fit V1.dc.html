@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics><meta name="design_doc_mode" content="canvas"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"><style>body{margin:0;background:#e8e4dc;font-family:'Space Grotesk',system-ui,sans-serif}a{color:#C05A38}a:hover{color:#8f3f26}.dv-turn{padding:40px 44px 32px;border-bottom:1px solid rgba(0,0,0,.08);scroll-margin-top:16px}.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 20px}.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#1B1916;color:#fff;border-radius:4px;text-decoration:none}.dv-tname{font:600 13px/1.2 'Space Grotesk',system-ui;color:#1B1916}.dv-opts{display:flex;flex-wrap:wrap;gap:34px;align-items:flex-start}.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(0,0,0,.08);color:#1B1916;border-radius:5px;text-decoration:none}.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 11px/1.3 'Space Grotesk',system-ui;color:rgba(0,0,0,.55)}.dv-card{max-width:100%;border-radius:8px;overflow:visible}.dv-opt:target .dv-oid{background:#C05A38;color:#fff}.dv-next{margin:22px 0 0;font:12px/1.5 'Space Grotesk',system-ui;color:rgba(0,0,0,.5)}</style></helmet>
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">Will It Fit — V1 mockup: one working prototype + two divergent takes</span></div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="1a"><div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Route Ledger — tappable prototype, 11 screens, real clearance math</div><div class="dv-card">
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div style="height:100%;display:flex;flex-direction:column;background:#F5F1EA;font-family:'Space Grotesk',system-ui;color:#1B1916">
+<div style="flex:1;overflow:auto;padding-top:54px">
+
+<sc-if value="{{ isOnboard }}" hint-placeholder-val="{{ true }}">
+<div style="padding:28px 24px 0;display:flex;flex-direction:column;min-height:640px">
+<div style="font:700 10px/1 'Space Mono',monospace;letter-spacing:.18em;color:#C05A38">WILL IT FIT</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:40px 0">
+<div style="font:500 34px/1.1 'Space Grotesk';letter-spacing:-.02em;text-wrap:pretty">{{ onbTitle }}</div>
+<div style="height:18px"></div>
+<div style="font:400 16px/1.5 'Space Grotesk';color:#79726A;text-wrap:pretty">{{ onbBody }}</div>
+<div style="height:28px"></div>
+<div style="border-top:1px solid rgba(27,25,22,.12);padding-top:16px;display:grid;gap:10px">
+<sc-for list="{{ onbFacts }}" as="fact" hint-placeholder-count="2">
+<div style="display:flex;gap:12px;align-items:baseline">
+<div style="font:700 10px/1.6 'Space Mono',monospace;color:#C05A38;min-width:30px">{{ fact.k }}</div>
+<div style="font:400 12.5px/1.5 'Space Grotesk';color:#79726A">{{ fact.v }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:8px;padding-bottom:14px">
+<sc-for list="{{ onbDots }}" as="dot" hint-placeholder-count="3">
+<div style="height:3px;width:22px;background:{{ dot.bg }}"></div>
+</sc-for>
+</div>
+<div onClick="{{ onbNext }}" style="background:#1B1916;color:#F5F1EA;border-radius:4px;padding:17px;text-align:center;font:500 16px/1 'Space Grotesk';cursor:pointer;margin-bottom:16px">{{ onbCta }}</div>
+<div onClick="{{ goHome }}" style="text-align:center;font:400 12px/1 'Space Grotesk';color:#A39B91;cursor:pointer;padding-bottom:30px">Skip setup</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isHome }}">
+<div style="padding:20px 24px 0">
+<div style="display:flex;justify-content:space-between;align-items:baseline">
+<div style="font:700 10px/1 'Space Mono',monospace;letter-spacing:.18em;color:#C05A38">HOME PROFILE</div>
+<div onClick="{{ toSettings }}" style="font:400 12px/1 'Space Grotesk';color:#A39B91;cursor:pointer">Edit</div>
+</div>
+<div style="height:10px"></div>
+<div style="font:500 30px/1.05 'Space Grotesk';letter-spacing:-.02em">Apartment 4B</div>
+<div style="height:6px"></div>
+<div style="font:400 13px/1.4 'Space Grotesk';color:#79726A">5 checkpoints saved · updated Jul 28</div>
+<div style="height:22px"></div>
+<div style="background:#EFE9DF;border:1px solid rgba(27,25,22,.10);border-radius:4px;padding:14px 16px;font:400 13px/1.5 'Space Grotesk';color:#5E5750;text-wrap:pretty">Measured once, kept for good. Nothing to re-measure the next time you buy something big.</div>
+<div style="height:26px"></div>
+<div style="font:700 10px/1 'Space Mono',monospace;letter-spacing:.14em;color:#A39B91">THE ROUTE — FRONT DOOR TO ROOM</div>
+<div style="height:14px"></div>
+</div>
+<div style="padding:0 24px">
+<sc-for list="{{ routeList }}" as="cp" hint-placeholder-count="5">
+<div onClick="{{ cp.tap }}" style="display:flex;gap:14px;cursor:pointer">
+<div style="width:22px;flex:none;display:flex;flex-direction:column;align-items:center;padding-top:4px">
+<div style="width:9px;height:9px;border-radius:9px;border:1.5px solid #1B1916;background:#F5F1EA"></div>
+<div style="flex:1;width:1px;background:rgba(27,25,22,.18);min-height:26px"></div>
+</div>
+<div style="flex:1;padding-bottom:18px;border-bottom:1px solid rgba(27,25,22,.08);margin-bottom:18px">
+<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline">
+<div style="font:500 15px/1.25 'Space Grotesk'">{{ cp.name }}</div>
+<div style="font:700 9px/1.4 'Space Mono',monospace;letter-spacing:.1em;color:#A39B91">{{ cp.kindLabel }}</div>
+</div>
+<div style="height:5px"></div>
+<div style="font:400 12.5px/1.5 'Space Mono',monospace;color:#C05A38">{{ cp.spec }}</div>
+<div style="font:400 12px/1.5 'Space Grotesk';color:#A39B91">{{ cp.note }}</div>
+</div>
+</div>
+</sc-for>
+<div onClick="{{ toAddCp }}" style="display:flex;gap:14px;align-items:center;cursor:pointer;padding-bottom:22px">
+<div style="width:22px;flex:none;display:flex;justify-content:center"><div style="width:9px;height:9px;border-radius:9px;border:1.5px dashed #A39B91"></div></div>
+<div style="font:500 14px/1 'Space Grotesk';color:#C05A38">Add a checkpoint</div>
+</div>
+<div onClick="{{ toItem }}" style="background:#1B1916;color:#F5F1EA;border-radius:4px;padding:17px;text-align:center;font:500 16px/1 'Space Grotesk';cursor:pointer">Check an item</div>
+<div style="height:24px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isAddCp }}">
+<div style="padding:18px 24px 0">
+<div onClick="{{ goHome }}" style="font:400 13px/1 'Space Grotesk';color:#C05A38;cursor:pointer">← Home profile</div>
+<div style="height:18px"></div>
+<div style="font:500 26px/1.1 'Space Grotesk';letter-spacing:-.02em">Add a checkpoint</div>
+<div style="height:8px"></div>
+<div style="font:400 13px/1.5 'Space Grotesk';color:#79726A;text-wrap:pretty">Measure the narrowest part, trim and handles included. Round down if you are unsure — we would rather warn you twice.</div>
+<div style="height:22px"></div>
+<div style="font:700 10px/1 'Space Mono',monospace;letter-spacing:.14em;color:#A39B91">WHAT IS IT</div>
+<div style="height:10px"></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ cpKinds }}" as="k" hint-placeholder-count="4">
+<div onClick="{{ k.tap }}" style="border:1px solid {{ k.border }};background:{{ k.bg }};color:{{ k.fg }};border-radius:4px;padding:10px 14px;font:500 13px/1 'Space Grotesk';cursor:pointer">{{ k.label }}</div>
+</sc-for>
+</div>
+<div style="height:24px"></div>
+<div style="font:700 10px/1 'Space Mono',monospace;letter-spacing:.14em;color:#A39B91">{{ cpFieldsLabel }}</div>
+<div style="height:10px"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<sc-for list="{{ cpFields }}" as="f" hint-placeholder-count="2">
+<div onClick="{{ f.tap }}" style="border:1px solid {{ f.border }};background:#fff;border-radius:4px;padding:12px 14px;cursor:pointer">
+<div style="font:400 10px/1 'Space Grotesk';color:#A39B91">{{ f.label }}</div>
+<div style="height:7px"></div>
+<div style="font:700 20px/1 'Space Mono',monospace;color:{{ f.valColor }}">{{ f.display }}</div>
+</div>
+</sc-for>
+</div>
+<div style="height:22px"></div>
+</div>
+<div style="padding:0 24px">
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+<sc-for list="{{ keys }}" as="key" hint-placeholder-count="12">
+<div onClick="{{ key.tap }}" style="background:#fff;border:1px solid rgba(27,25,22,.10);border-radius:4px;padding:15px 0;text-align:center;font:700 20px/1 'Space Mono',monospace;cursor:pointer">{{ key.label }}</div>
+</sc-for>
+</div>
+<div style="height:18px"></div>
+<div onClick="{{ saveCp }}" style="background:{{ saveCpBg }};color:{{ saveCpFg }};border-radius:4px;padding:17px;text-align:center;font:500 16px/1 'Space Grotesk';cursor:pointer">{{ saveCpLabel }}</div>
+<div style="height:24px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isItem }}">
+<div style="padding:18px 24px 0">
+<div onClick="{{ goHome }}" style="font:400 13px/1 'Space Grotesk';color:#C05A38;cursor:pointer">← Home profile</div>
+<div style="height:18px"></div>
+<div style="font:500 26px/1.1 'Space Grotesk';letter-spacing:-.02em">What are you buying?</div>
+<div style="height:20px"></div>
+<div style="display:flex;border-bottom:1px solid rgba(27,25,22,.12)">
+<div onClick="{{ tabUrl }}" style="padding:0 2px 11px;margin-right:22px;font:500 14px/1 'Space Grotesk';color:{{ tabUrlFg }};border-bottom:2px solid {{ tabUrlBorder }};cursor:pointer">Paste a link</div>
+<div onClick="{{ tabManual }}" style="padding:0 2px 11px;font:500 14px/1 'Space Grotesk';color:{{ tabManFg }};border-bottom:2px solid {{ tabManBorder }};cursor:pointer">Enter dimensions</div>
+</div>
+<div style="height:20px"></div>
+</div>
+
+<sc-if value="{{ isTabUrl }}">
+<div style="padding:0 24px">
+<div style="border:1px solid rgba(27,25,22,.14);background:#fff;border-radius:4px;padding:13px 14px;display:flex;align-items:center;gap:10px">
+<div style="flex:1;font:400 12.5px/1.4 'Space Mono',monospace;color:{{ urlColor }};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ urlText }}</div>
+<div onClick="{{ doPaste }}" style="font:500 12px/1 'Space Grotesk';color:#C05A38;cursor:pointer;flex:none">{{ pasteLabel }}</div>
+</div>
+<div style="height:12px"></div>
+<div style="font:400 12px/1.5 'Space Grotesk';color:#A39B91">Works with Article, Joybird, Wayfair, West Elm and IKEA today. Anything else, type the numbers.</div>
+<div style="height:22px"></div>
+<sc-if value="{{ showExtract }}">
+<div style="border:1px solid rgba(27,25,22,.12);border-radius:4px;overflow:hidden">
+<div style="background:#EFE9DF;padding:9px 14px;font:700 9px/1.4 'Space Mono',monospace;letter-spacing:.12em;color:#79726A">PULLED FROM THE PRODUCT PAGE</div>
+<div style="padding:16px 14px;background:#fff">
+<div style="font:500 17px/1.2 'Space Grotesk'">{{ pickedName }}</div>
+<div style="height:4px"></div>
+<div style="font:400 12px/1.4 'Space Grotesk';color:#A39B91">{{ pickedMeta }}</div>
+<div style="height:14px"></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+<sc-for list="{{ pickedDims }}" as="dim" hint-placeholder-count="3">
+<div>
+<div style="font:400 10px/1 'Space Grotesk';color:#A39B91">{{ dim.label }}</div>
+<div style="height:5px"></div>
+<div style="font:700 19px/1 'Space Mono',monospace">{{ dim.value }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="height:14px"></div>
+</sc-if>
+<div style="font:700 10px/1 'Space Mono',monospace;letter-spacing:.14em;color:#A39B91">OR TRY ONE OF THESE</div>
+<div style="height:10px"></div>
+<sc-for list="{{ itemChoices }}" as="it" hint-placeholder-count="3">
+<div onClick="{{ it.tap }}" style="display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid {{ it.border }};background:{{ it.bg }};border-radius:4px;padding:13px 14px;margin-bottom:8px;cursor:pointer">
+<div>
+<div style="font:500 14px/1.2 'Space Grotesk'">{{ it.name }}</div>
+<div style="height:4px"></div>
+<div style="font:400 11.5px/1.3 'Space Mono',monospace;color:#79726A">{{ it.dims }}</div>
+</div>
+<div style="font:700 9px/1.4 'Space Mono',monospace;letter-spacing:.1em;color:#A39B91">{{ it.retailer }}</div>
+</div>
+</sc-for>
+<div style="height:16px"></div>
+<div onClick="{{ runCheck }}" style="background:{{ runBg }};color:{{ runFg }};border-radius:4px;padding:17px;text-align:center;font:500 16px/1 'Space Grotesk';cursor:pointer">Check the route</div>
+<div style="height:24px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isTabManual }}">
+<div style="padding:0 24px">
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+<sc-for list="{{ manFields }}" as="f" hint-placeholder-count="3">
+<div onClick="{{ f.tap }}" style="border:1px solid {{ f.border }};background:#fff;border-radius:4px;padding:12px 12px;cursor:pointer">
+<div style="font:400 10px/1 'Space Grotesk';color:#A39B91">{{ f.label }}</div>
+<div style="height:7px"></div>
+<div style="font:700 19px/1 'Space Mono',monospace;color:{{ f.valColor }}">{{ f.display }}</div>
+</div>
+</sc-for>
+</div>
+<div style="height:12px"></div>
+<div style="font:400 12px/1.5 'Space Grotesk';color:#A39B91">Depth is the number that usually decides it, not width. Measure the deepest point — arm to arm back, cushions on.</div>
+<div style="height:18px"></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+<sc-for list="{{ keys }}" as="key" hint-placeholder-count="12">
+<div onClick="{{ key.tap }}" style="background:#fff;border:1px solid rgba(27,25,22,.10);border-radius:4px;padding:15px 0;text-align:center;font:700 20px/1 'Space Mono',monospace;cursor:pointer">{{ key.label }}</div>
+</sc-for>
+</div>
+<div style="height:18px"></div>
+<div onClick="{{ runManual }}" style="background:{{ runManBg }};color:{{ runManFg }};border-radius:4px;padding:17px;text-align:center;font:500 16px/1 'Space Grotesk';cursor:pointer">Check the route</div>
+<div style="height:24px"></div>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ isComputing }}">
+<div style="padding:120px 24px 0;text-align:center">
+<div style="font:700 10px/1 'Space Mono',monospace;letter-spacing:.18em;color:#C05A38">CHECKING</div>
+<div style="height:22px"></div>
+<div style="font:500 24px/1.2 'Space Grotesk';letter-spacing:-.01em">{{ computeLine }}</div>
+<div style="height:34px"></div>
+<div style="max-width:220px;margin:0 auto;display:grid;gap:9px">
+<sc-for list="{{ computeSteps }}" as="s" hint-placeholder-count="5">
+<div style="display:flex;justify-content:space-between;font:400 11.5px/1.4 'Space Mono',monospace;color:{{ s.color }}">
+<div>{{ s.name }}</div><div>{{ s.mark }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isVerdict }}">
+<div style="padding:18px 24px 0">
+<div onClick="{{ toItem }}" style="font:400 13px/1 'Space Grotesk';color:#C05A38;cursor:pointer">← Change item</div>
+<div style="height:26px"></div>
+<div style="font:700 10px/1 'Space Mono',monospace;letter-spacing:.14em;color:#A39B91">{{ verdictItemName }}</div>
+<div style="height:14px"></div>
+<div style="font:700 52px/.95 'Space Grotesk';letter-spacing:-.035em;color:{{ verdictColor }}">{{ verdictWord }}</div>
+<div style="height:14px"></div>
+<div style="font:400 16px/1.45 'Space Grotesk';color:#5E5750;text-wrap:pretty">{{ verdictSub }}</div>
+<div style="height:16px"></div>
+<div style="display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(27,25,22,.14);border-radius:4px;padding:8px 11px">
+<div style="width:6px;height:6px;border-radius:6px;background:{{ verdictColor }}"></div>
+<div style="font:400 11px/1.3 'Space Mono',monospace;color:#79726A">{{ confidenceLine }}</div>
+</div>
+<div style="height:26px"></div>
+<div style="font:700 10px/1 'Space Mono',monospace;letter-spacing:.14em;color:#A39B91">CHECKPOINT BY CHECKPOINT</div>
+<div style="height:12px"></div>
+</div>
+<div style="padding:0 24px">
+<sc-for list="{{ verdictRows }}" as="row" hint-placeholder-count="5">
+<div style="display:flex;gap:13px">
+<div style="width:20px;flex:none;display:flex;flex-direction:column;align-items:center;padding-top:5px">
+<div style="width:8px;height:8px;background:{{ row.dotColor }};border-radius:8px"></div>
+<div style="flex:1;width:1px;background:rgba(27,25,22,.15);min-height:22px"></div>
+</div>
+<div style="flex:1;padding-bottom:15px;border-bottom:1px solid rgba(27,25,22,.07);margin-bottom:15px">
+<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline">
+<div style="font:500 14.5px/1.25 'Space Grotesk'">{{ row.name }}</div>
+<div style="font:700 9.5px/1.3 'Space Mono',monospace;letter-spacing:.08em;color:{{ row.dotColor }};flex:none">{{ row.status }}</div>
+</div>
+<div style="height:6px"></div>
+<div style="font:400 12px/1.5 'Space Mono',monospace;color:#79726A">{{ row.math }}</div>
+<div style="font:400 12px/1.5 'Space Grotesk';color:#A39B91">{{ row.orient }}</div>
+</div>
+</div>
+</sc-for>
+<div onClick="{{ toWhy }}" style="background:#1B1916;color:#F5F1EA;border-radius:4px;padding:17px;text-align:center;font:500 16px/1 'Space Grotesk';cursor:pointer">{{ whyCta }}</div>
+<div style="height:12px"></div>
+<div onClick="{{ toPaywall }}" style="border:1px solid rgba(192,90,56,.35);background:#F7EDE7;border-radius:4px;padding:13px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer">
+<div style="font:400 12.5px/1.4 'Space Grotesk';color:#8f3f26">Your one free check is used. Keep the profile and check anything.</div>
+<div style="font:700 12px/1 'Space Mono',monospace;color:#C05A38;flex:none">$4.99</div>
+</div>
+<div style="height:24px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isWhy }}">
+<div style="padding:18px 24px 0">
+<div onClick="{{ toVerdict }}" style="font:400 13px/1 'Space Grotesk';color:#C05A38;cursor:pointer">← Verdict</div>
+<div style="height:22px"></div>
+<div style="font:700 10px/1 'Space Mono',monospace;letter-spacing:.14em;color:{{ verdictColor }}">{{ blockerHeading }}</div>
+<div style="height:12px"></div>
+<div style="font:500 27px/1.1 'Space Grotesk';letter-spacing:-.02em">{{ blockerName }}</div>
+<div style="height:20px"></div>
+<div style="border:1px solid rgba(27,25,22,.12);border-radius:4px;background:#fff;overflow:hidden">
+<sc-for list="{{ blockerMath }}" as="m" hint-placeholder-count="4">
+<div style="display:flex;justify-content:space-between;align-items:baseline;padding:13px 15px;border-bottom:1px solid rgba(27,25,22,.07)">
+<div style="font:400 12.5px/1.3 'Space Grotesk';color:#79726A">{{ m.label }}</div>
+<div style="font:700 15px/1.2 'Space Mono',monospace;color:{{ m.color }}">{{ m.value }}</div>
+</div>
+</sc-for>
+</div>
+<div style="height:10px"></div>
+<div style="font:400 12px/1.5 'Space Grotesk';color:#A39B91;text-wrap:pretty">{{ toleranceNote }}</div>
+<div style="height:26px"></div>
+<div style="font:700 10px/1 'Space Mono',monospace;letter-spacing:.14em;color:#A39B91">WHAT YOU CAN DO</div>
+<div style="height:14px"></div>
+<div style="display:grid;gap:14px">
+<sc-for list="{{ workarounds }}" as="w" hint-placeholder-count="3">
+<div style="display:flex;gap:13px;align-items:flex-start">
+<div style="font:700 11px/1.5 'Space Mono',monospace;color:#C05A38;flex:none;min-width:20px">{{ w.n }}</div>
+<div>
+<div style="font:500 14px/1.3 'Space Grotesk'">{{ w.title }}</div>
+<div style="height:4px"></div>
+<div style="font:400 12.5px/1.5 'Space Grotesk';color:#79726A;text-wrap:pretty">{{ w.body }}</div>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="height:26px"></div>
+<div onClick="{{ goHome }}" style="border:1px solid #1B1916;border-radius:4px;padding:16px;text-align:center;font:500 15px/1 'Space Grotesk';cursor:pointer">Save this check</div>
+<div style="height:16px"></div>
+<div style="font:400 11px/1.5 'Space Grotesk';color:#B5ADA3;text-wrap:pretty">Guidance, not a guarantee. We work from the numbers you give us — walk the route before delivery day.</div>
+<div style="height:28px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isHistory }}">
+<div style="padding:20px 24px 0">
+<div style="font:700 10px/1 'Space Mono',monospace;letter-spacing:.18em;color:#C05A38">SAVED CHECKS</div>
+<div style="height:10px"></div>
+<div style="font:500 30px/1.05 'Space Grotesk';letter-spacing:-.02em">History</div>
+<div style="height:22px"></div>
+<sc-for list="{{ historyRows }}" as="h" hint-placeholder-count="4">
+<div onClick="{{ h.tap }}" style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:16px;border-bottom:1px solid rgba(27,25,22,.08);margin-bottom:16px;cursor:pointer">
+<div>
+<div style="font:500 15px/1.25 'Space Grotesk'">{{ h.name }}</div>
+<div style="height:5px"></div>
+<div style="font:400 11.5px/1.4 'Space Mono',monospace;color:#79726A">{{ h.dims }}</div>
+<div style="font:400 11.5px/1.5 'Space Grotesk';color:#A39B91">{{ h.date }}</div>
+</div>
+<div style="border:1px solid {{ h.color }};border-radius:3px;padding:5px 8px;font:700 9.5px/1 'Space Mono',monospace;letter-spacing:.08em;color:{{ h.color }};flex:none">{{ h.verdict }}</div>
+</div>
+</sc-for>
+<div style="height:8px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isSettings }}">
+<div style="padding:20px 24px 0">
+<div style="font:700 10px/1 'Space Mono',monospace;letter-spacing:.18em;color:#C05A38">PREFERENCES</div>
+<div style="height:10px"></div>
+<div style="font:500 30px/1.05 'Space Grotesk';letter-spacing:-.02em">Settings</div>
+<div style="height:24px"></div>
+<div style="font:700 10px/1 'Space Mono',monospace;letter-spacing:.14em;color:#A39B91">UNITS</div>
+<div style="height:10px"></div>
+<div style="display:flex;border:1px solid rgba(27,25,22,.14);border-radius:4px;overflow:hidden">
+<div onClick="{{ setInches }}" style="flex:1;padding:13px;text-align:center;font:500 13px/1 'Space Grotesk';background:{{ inBg }};color:{{ inFg }};cursor:pointer">Inches</div>
+<div onClick="{{ setCm }}" style="flex:1;padding:13px;text-align:center;font:500 13px/1 'Space Grotesk';background:{{ cmBg }};color:{{ cmFg }};cursor:pointer">Centimetres</div>
+</div>
+<div style="height:8px"></div>
+<div style="font:400 11.5px/1.5 'Space Grotesk';color:#A39B91">Everything you have already saved converts. Nothing is re-entered.</div>
+<div style="height:26px"></div>
+<div style="font:700 10px/1 'Space Mono',monospace;letter-spacing:.14em;color:#A39B91">MEASUREMENT</div>
+<div style="height:10px"></div>
+<div style="border:1px solid rgba(27,25,22,.12);border-radius:4px;background:#fff">
+<sc-for list="{{ settingRows }}" as="s" hint-placeholder-count="4">
+<div onClick="{{ s.tap }}" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px;border-bottom:1px solid rgba(27,25,22,.07);cursor:pointer">
+<div style="font:400 14px/1.3 'Space Grotesk'">{{ s.label }}</div>
+<div style="font:400 12.5px/1.3 'Space Mono',monospace;color:#A39B91">{{ s.value }}</div>
+</div>
+</sc-for>
+</div>
+<div style="height:26px"></div>
+<div onClick="{{ toPaywall }}" style="border:1px solid rgba(192,90,56,.35);background:#F7EDE7;border-radius:4px;padding:16px;cursor:pointer">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
+<div style="font:500 15px/1.2 'Space Grotesk';color:#8f3f26">Unlimited checks, forever</div>
+<div style="font:700 14px/1 'Space Mono',monospace;color:#C05A38">$4.99</div>
+</div>
+<div style="height:6px"></div>
+<div style="font:400 12px/1.45 'Space Grotesk';color:#9c5f47">One payment. No subscription.</div>
+</div>
+<div style="height:20px"></div>
+<div style="font:400 11px/1.5 'Space Grotesk';color:#B5ADA3;text-wrap:pretty">Will It Fit gives guidance, not a guarantee. Version 1.0 (build 41).</div>
+<div style="height:20px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPaywall }}">
+<div style="padding:18px 24px 0;min-height:660px;display:flex;flex-direction:column">
+<div onClick="{{ backFromPaywall }}" style="font:400 13px/1 'Space Grotesk';color:#C05A38;cursor:pointer">← Back</div>
+<div style="height:26px"></div>
+<div style="font:500 30px/1.08 'Space Grotesk';letter-spacing:-.025em;text-wrap:pretty">One return costs more than this app.</div>
+<div style="height:12px"></div>
+<div style="font:400 14.5px/1.5 'Space Grotesk';color:#79726A;text-wrap:pretty">Sending a sofa back runs a retailer $55–$108, and you eat the redelivery wait either way.</div>
+<div style="height:26px"></div>
+<div style="display:grid;gap:10px">
+<sc-for list="{{ plans }}" as="p" hint-placeholder-count="3">
+<div onClick="{{ p.tap }}" style="border:1px solid {{ p.border }};background:{{ p.bg }};border-radius:4px;padding:16px;cursor:pointer">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
+<div style="font:500 16px/1.2 'Space Grotesk';color:{{ p.fg }}">{{ p.name }}</div>
+<div style="font:700 15px/1 'Space Mono',monospace;color:{{ p.fg }}">{{ p.price }}</div>
+</div>
+<div style="height:8px"></div>
+<div style="font:400 12.5px/1.5 'Space Grotesk';color:{{ p.sub }};text-wrap:pretty">{{ p.desc }}</div>
+<sc-if value="{{ p.showTag }}" hint-placeholder-val="{{ false }}">
+<div style="height:10px"></div>
+<div style="display:inline-block;font:700 9px/1 'Space Mono',monospace;letter-spacing:.1em;border:1px solid {{ p.border }};border-radius:3px;padding:5px 7px;color:{{ p.fg }}">{{ p.tag }}</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<div style="flex:1;min-height:20px"></div>
+<div onClick="{{ backFromPaywall }}" style="background:#1B1916;color:#F5F1EA;border-radius:4px;padding:17px;text-align:center;font:500 16px/1 'Space Grotesk';cursor:pointer;margin-top:22px">{{ payCta }}</div>
+<div style="height:12px"></div>
+<div style="display:flex;justify-content:center;gap:18px;font:400 11.5px/1 'Space Grotesk';color:#A39B91;padding-bottom:28px">
+<div>Restore purchase</div><div>Terms</div><div>Privacy</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+<sc-if value="{{ showTabs }}" hint-placeholder-val="{{ false }}">
+<div style="flex:none;border-top:1px solid rgba(27,25,22,.10);background:#EFE9DF;padding:10px 24px 30px;display:flex;justify-content:space-between">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+<div onClick="{{ t.tap }}" style="flex:1;text-align:center;cursor:pointer">
+<div style="font:700 10px/1.6 'Space Mono',monospace;letter-spacing:.1em;color:{{ t.color }}">{{ t.label }}</div>
+<div style="height:5px"></div>
+<div style="height:2px;width:20px;margin:0 auto;background:{{ t.bar }}"></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</x-import>
+</div></div>
+
+<div class="dv-opt" id="1b"><div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>The Squeeze — route drawn to scale as a narrowing shaft; the item jams where it jams</div><div class="dv-card">
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div style="height:100%;background:#1B1916;color:#F5F1EA;font-family:'Space Grotesk',system-ui;padding:56px 0 0;overflow:auto">
+<div style="padding:0 24px">
+<div style="display:flex;justify-content:space-between;align-items:baseline">
+<div style="font:700 10px/1 'Space Mono',monospace;letter-spacing:.18em;color:#C05A38">DRAWN TO SCALE · 1 IN = 2 PT</div>
+<div style="font:400 11px/1 'Space Mono',monospace;color:#6E675F">4B</div>
+</div>
+<div style="height:16px"></div>
+<div style="font:500 24px/1.15 'Space Grotesk';letter-spacing:-.02em">Grove 3-Seat Sofa<br><span style="color:#6E675F">38 deep, 33 tall, 84 long</span></div>
+</div>
+<div style="height:26px"></div>
+<div style="position:relative;padding:0 24px">
+<div style="display:flex;align-items:stretch;gap:0">
+<div style="width:14px;flex:none"></div>
+<div style="flex:1;position:relative">
+<div style="height:74px;border-left:2px solid #4A443D;border-right:2px solid #4A443D;margin:0 4px;position:relative">
+<div style="position:absolute;left:12px;top:10px;font:700 10px/1.5 'Space Mono',monospace;letter-spacing:.08em;color:#8D857B">LOBBY DOOR · 36.0</div>
+<div style="position:absolute;right:12px;bottom:10px;font:700 11px/1 'Space Mono',monospace;color:#7FA98C">+3.0</div>
+</div>
+<div style="height:74px;border-left:2px solid #4A443D;border-right:2px solid #4A443D;margin:0 8px;position:relative">
+<div style="position:absolute;left:12px;top:10px;font:700 10px/1.5 'Space Mono',monospace;letter-spacing:.08em;color:#8D857B">ELEVATOR · 48 × 52</div>
+<div style="position:absolute;right:12px;bottom:10px;font:700 11px/1 'Space Mono',monospace;color:#7FA98C">+6.0</div>
+</div>
+<div style="height:74px;border-left:2px solid #4A443D;border-right:2px solid #4A443D;margin:0 14px;position:relative">
+<div style="position:absolute;left:8px;top:10px;font:700 10px/1.5 'Space Mono',monospace;letter-spacing:.08em;color:#8D857B">FRONT DOOR · 34.0</div>
+<div style="position:absolute;right:8px;bottom:10px;font:700 11px/1 'Space Mono',monospace;color:#D3A048">+1.0</div>
+</div>
+<div style="height:74px;border-left:2px solid #4A443D;border-right:2px solid #4A443D;margin:0 20px;position:relative">
+<div style="position:absolute;left:6px;top:10px;font:700 10px/1.5 'Space Mono',monospace;letter-spacing:.08em;color:#8D857B">CORNER · 40 / 36</div>
+<div style="position:absolute;right:6px;bottom:10px;font:700 11px/1 'Space Mono',monospace;color:#D3A048">+1.8</div>
+</div>
+<div style="height:128px;border-left:2px solid #C05A38;border-right:2px solid #C05A38;margin:0 34px;position:relative;background:rgba(192,90,56,.10);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px">
+<div style="width:132px;height:30px;background:#F5F1EA;border-radius:2px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.5);flex:none">
+<div style="font:700 9px/1 'Space Mono',monospace;letter-spacing:.14em;color:#1B1916">STOPS HERE</div>
+</div>
+<div style="text-align:center;font:700 10px/1.6 'Space Mono',monospace;letter-spacing:.08em;color:#E08A6B;white-space:nowrap">LIVING ROOM · 30.0</div>
+<div style="text-align:center;font:700 15px/1 'Space Mono',monospace;color:#E8735A">−3.0</div>
+</div>
+</div>
+</div>
+</div>
+<div style="height:24px"></div>
+<div style="padding:0 24px 40px">
+<div style="border-top:1px solid #35302A;padding-top:18px">
+<div style="font:700 34px/1 'Space Grotesk';letter-spacing:-.03em;color:#E8735A">WON'T FIT</div>
+<div style="height:12px"></div>
+<div style="font:400 14.5px/1.5 'Space Grotesk';color:#B0A89E;text-wrap:pretty">It gets four checkpoints deep and then stops 3 inches short at the last doorway. Cushions and legs off gives you 2.5 of that back. Still short.</div>
+<div style="height:18px"></div>
+<div style="display:flex;gap:10px">
+<div style="flex:1;border:1px solid #4A443D;border-radius:4px;padding:14px;text-align:center;font:500 14px/1 'Space Grotesk';color:#F5F1EA;cursor:pointer">Workarounds</div>
+<div style="flex:1;border:1px solid #C05A38;background:#C05A38;border-radius:4px;padding:14px;text-align:center;font:500 14px/1 'Space Grotesk';color:#1B1916;cursor:pointer">Find a size that fits</div>
+</div>
+</div>
+</div>
+</div>
+</x-import>
+</div></div>
+
+<div class="dv-opt" id="1c"><div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>The Slip — verdict as a printed docket you can hand to the delivery crew</div><div class="dv-card">
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div style="height:100%;background:#D8D2C6;font-family:'Space Grotesk',system-ui;padding:54px 0 0;overflow:auto">
+<div style="padding:12px 22px 0;display:flex;justify-content:space-between;align-items:center">
+<div style="font:400 13px/1 'Space Grotesk';color:#5E5750;cursor:pointer">Done</div>
+<div style="font:400 13px/1 'Space Grotesk';color:#8f3f26;cursor:pointer">Share with mover</div>
+</div>
+<div style="height:16px"></div>
+<div style="margin:0 22px;background:#FBF8F1;box-shadow:0 14px 30px rgba(27,25,22,.18);padding:26px 22px 0">
+<div style="text-align:center">
+<div style="font:700 11px/1.6 'Space Mono',monospace;letter-spacing:.3em;color:#1B1916">WILL IT FIT</div>
+<div style="font:400 10px/1.6 'Space Mono',monospace;letter-spacing:.1em;color:#9C948A">DOCKET 0041 · 04 AUG 2026 · 09:12</div>
+</div>
+<div style="height:18px"></div>
+<div style="border-top:1px dashed rgba(27,25,22,.3);border-bottom:1px dashed rgba(27,25,22,.3);padding:14px 0;text-align:center">
+<div style="font:700 40px/1 'Space Grotesk';letter-spacing:-.03em;color:#A32E1E">WON'T FIT</div>
+<div style="height:8px"></div>
+<div style="font:400 11px/1.5 'Space Mono',monospace;color:#79726A">CONFIDENCE HIGH · TOL ±0.6 IN</div>
+</div>
+<div style="height:16px"></div>
+<div style="font:700 10px/1.6 'Space Mono',monospace;letter-spacing:.14em;color:#9C948A">ITEM</div>
+<div style="font:400 13px/1.7 'Space Mono',monospace;color:#1B1916">GROVE 3-SEAT SOFA<br>84.0 L × 38.0 D × 33.0 H · ARTICLE</div>
+<div style="height:16px"></div>
+<div style="font:700 10px/1.6 'Space Mono',monospace;letter-spacing:.14em;color:#9C948A">ROUTE · APARTMENT 4B</div>
+<div style="height:8px"></div>
+<div style="display:grid;gap:7px;font-family:'Space Mono',monospace">
+<div style="display:flex;justify-content:space-between;font:400 12.5px/1.5 'Space Mono',monospace;color:#1B1916"><div>LOBBY DOOR 36.0</div><div style="color:#2F6B4F">+3.0 OK</div></div>
+<div style="display:flex;justify-content:space-between;font:400 12.5px/1.5 'Space Mono',monospace;color:#1B1916"><div>ELEVATOR 48×52</div><div style="color:#2F6B4F">+6.0 OK</div></div>
+<div style="display:flex;justify-content:space-between;font:400 12.5px/1.5 'Space Mono',monospace;color:#1B1916"><div>FRONT DOOR 34.0</div><div style="color:#B07A1E">+1.0 TIGHT</div></div>
+<div style="display:flex;justify-content:space-between;font:400 12.5px/1.5 'Space Mono',monospace;color:#1B1916"><div>CORNER 40/36</div><div style="color:#B07A1E">+1.8 TIGHT</div></div>
+<div style="display:flex;justify-content:space-between;font:700 12.5px/1.5 'Space Mono',monospace;color:#A32E1E"><div>LIVING RM 30.0</div><div>−3.0 STOP</div></div>
+</div>
+<div style="height:14px"></div>
+<div style="border-top:1px dashed rgba(27,25,22,.3);padding-top:14px;font:700 10px/1.6 'Space Mono',monospace;letter-spacing:.14em;color:#9C948A">CREW NOTES</div>
+<div style="height:6px"></div>
+<div style="font:400 12.5px/1.7 'Space Mono',monospace;color:#1B1916">01 STAND UPRIGHT IN ELEVATOR, 84 &lt; 90 CEIL<br>02 PULL LEGS BEFORE FRONT DOOR (2.5)<br>03 LAST OPENING IS CASED — NO DOOR TO LIFT<br>04 BALCONY SLIDER 60.0 IS THE ONLY WAY IN</div>
+<div style="height:20px"></div>
+<div style="text-align:center;font:400 10px/1.6 'Space Mono',monospace;color:#B5ADA3;padding-bottom:6px">GUIDANCE, NOT A GUARANTEE</div>
+<div style="height:10px;background:repeating-linear-gradient(135deg,#D8D2C6 0 8px,#FBF8F1 8px 16px);margin:0 -22px"></div>
+</div>
+<div style="height:22px"></div>
+<div style="padding:0 22px 40px;display:flex;gap:10px">
+<div style="flex:1;border:1px solid rgba(27,25,22,.25);border-radius:4px;padding:15px;text-align:center;font:500 14px/1 'Space Grotesk';color:#1B1916;cursor:pointer">Print</div>
+<div style="flex:1;background:#1B1916;border-radius:4px;padding:15px;text-align:center;font:500 14px/1 'Space Grotesk';color:#F5F1EA;cursor:pointer">Add to Wallet</div>
+</div>
+</div>
+</x-import>
+</div></div>
+
+</div>
+<p class="dv-next">Try next: "build out <a class="dv-oid" href="#1b">1b</a> as a full flow" · "put the <a class="dv-oid" href="#1c">1c</a> docket inside <a class="dv-oid" href="#1a">1a</a> as the share sheet" · "show the LiDAR scan screen from V2"</p>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1500,&quot;height&quot;:1000}}">
+const TIGHT = 2.0;
+const ITEMS = [
+  { id: 'sofa', name: 'Grove 3-Seat Sofa', retailer: 'ARTICLE', l: 84, d: 38, h: 33, price: '$1,299', legs: 2.5 },
+  { id: 'love', name: 'Halden Loveseat', retailer: 'JOYBIRD', l: 61, d: 34, h: 29, price: '$899', legs: 2 },
+  { id: 'chair', name: 'Ilsa Armchair', retailer: 'WAYFAIR', l: 30, d: 28, h: 26, price: '$449', legs: 1.5 }
+];
+const ROUTE = [
+  { id: 1, name: 'Building lobby door', kind: 'door', kindLabel: 'DOORWAY', w: 36, ht: 84, note: 'Double door, one leaf held open' },
+  { id: 2, name: 'Service elevator', kind: 'car', kindLabel: 'ELEVATOR', w: 48, dp: 52, ceil: 90, doorW: 36, note: 'Pads on request, 5 min hold' },
+  { id: 3, name: 'Apartment front door', kind: 'door', kindLabel: 'DOORWAY', w: 34, ht: 80, note: 'Hinges removable, buys 1.5 in' },
+  { id: 4, name: 'Hallway corner', kind: 'corner', kindLabel: 'CORNER', w1: 40, w2: 36, note: 'Right angle, left turn, low ceiling light' },
+  { id: 5, name: 'Living room doorway', kind: 'door', kindLabel: 'OPENING', w: 30, ht: 80, note: 'Cased opening — no door to remove' }
+];
+const ONB = [
+  { title: 'Before it arrives, know it gets in.', body: 'Most furniture that goes back does not go back because it was ugly. It goes back because it would not turn the corner.',
+    facts: [{ k: '58%', v: 'of furniture returns come down to size and space, not looks. [1]' }, { k: '28%', v: 'of people avoid buying oversized items online at all. [2]' }], cta: 'Start' },
+  { title: 'Measure the route once.', body: 'Front door, elevator, the hallway corner, the doorway at the end. We keep all of it. Next time you buy a sofa there is nothing left to measure.',
+    facts: [{ k: '5cm', v: 'is the wiggle room the trade recommends. Below that we call it tight. [5]' }, { k: '2-6x', v: 'a year is how often this comes up once you own a home.' }], cta: 'Next' },
+  { title: 'Then we tell you plainly.', body: 'FITS, TIGHT, or WON\u2019T FIT — and which single measurement is the one standing in your way.',
+    facts: [{ k: 'WHY', v: 'every verdict names the blocker, the shortfall and the tilt angle.' }, { k: 'FIX', v: 'legs off, door off hinges, cushions out — with the inches each buys you.' }], cta: 'Set up my home' }
+];
+const HISTORY = [
+  { name: 'Grove 3-Seat Sofa', dims: '84.0 × 38.0 × 33.0', date: 'Today · Apartment 4B', verdict: "WON'T FIT", color: '#A32E1E' },
+  { name: 'Halden Loveseat', dims: '61.0 × 34.0 × 29.0', date: 'Jul 28 · Apartment 4B', verdict: 'TIGHT', color: '#B07A1E' },
+  { name: 'Ilsa Armchair', dims: '30.0 × 28.0 × 26.0', date: 'Jul 28 · Apartment 4B', verdict: 'FITS', color: '#2F6B4F' },
+  { name: 'Ansel Wardrobe', dims: '71.0 × 24.0 × 79.0', date: 'Jun 14 · Apartment 4B', verdict: 'TIGHT', color: '#B07A1E' }
+];
+const CP_KINDS = [
+  { id: 'door', label: 'Doorway', fields: [['Clear width', 'a'], ['Clear height', 'b']], note: 'MEASURE INSIDE THE TRIM' },
+  { id: 'corner', label: 'Hallway corner', fields: [['Corridor A', 'a'], ['Corridor B', 'b']], note: 'BOTH CORRIDOR WIDTHS' },
+  { id: 'stair', label: 'Stairwell', fields: [['Narrowest width', 'a'], ['Headroom', 'b']], note: 'AT THE TIGHTEST STEP' },
+  { id: 'elev', label: 'Elevator', fields: [['Car depth', 'a'], ['Door width', 'b']], note: 'CAR AND DOOR BOTH MATTER' }
+];
+
+class Component extends DCLogic {
+  state = {
+    screen: 'onboard', step: 0, units: 'in', tab: 'url',
+    itemId: null, pasted: false,
+    cpKind: 'door', cpA: '', cpB: '', cpFocus: 'a',
+    manL: '', manD: '', manH: '', manFocus: 'd',
+    custom: null, computeAt: 0
+  };
+
+  componentWillUnmount() { clearTimeout(this._t); }
+
+  go = (s) => () => this.setState({ screen: s });
+
+  num = (v) => (this.state.units === 'in' ? v : v * 2.54);
+  fmt = (v, dp) => {
+    const n = this.num(v);
+    const d = dp === undefined ? (this.state.units === 'in' ? 1 : 0) : dp;
+    return n.toFixed(d) + (this.state.units === 'in' ? ' in' : ' cm');
+  };
+  sgn = (v) => (v >= 0 ? '+' : '\u2212') + this.fmt(Math.abs(v));
+
+  item() {
+    if (this.state.custom) return this.state.custom;
+    return ITEMS.find((i) => i.id === this.state.itemId) || null;
+  }
+
+  evalCp(cp, it) {
+    const mc = Math.min(it.d, it.h);
+    let clear, math, orient;
+    if (cp.kind === 'door') {
+      clear = cp.w - mc;
+      const hyp = Math.sqrt(it.d * it.d + it.h * it.h);
+      if (it.d <= cp.w) orient = 'Goes through upright, no tilt needed.';
+      else if (it.h <= cp.w) {
+        const ang = Math.round((Math.acos(Math.min(1, cp.w / hyp)) * 180) / Math.PI);
+        orient = 'Must be turned on end — about ' + ang + '\u00b0 of tilt to clear the trim.';
+      } else orient = 'No orientation gets it through. Both cross-section sides are wider than the opening.';
+      math = 'Needs ' + this.fmt(mc) + ' · opening ' + this.fmt(cp.w);
+    } else if (cp.kind === 'car') {
+      const diag = Math.sqrt(cp.w * cp.w + cp.dp * cp.dp);
+      const doorClear = cp.doorW - mc;
+      if (it.l <= diag) { clear = Math.min(diag - it.l, doorClear); orient = 'Lays flat on the diagonal.'; math = 'Needs ' + this.fmt(it.l) + ' · car diagonal ' + this.fmt(diag); }
+      else { clear = Math.min(cp.ceil - it.l, doorClear); orient = 'Will not lay flat — has to be stood upright in the car.'; math = 'Needs ' + this.fmt(it.l) + ' upright · ceiling ' + this.fmt(cp.ceil); }
+    } else {
+      const inner = Math.min(cp.w1, cp.w2);
+      clear = inner - mc - Math.max(0, it.l - 72) * 0.1;
+      orient = 'Pivot on the long axis. Sliders under the feet, one person on each end.';
+      math = 'Needs ' + this.fmt(mc + Math.max(0, it.l - 72) * 0.1) + ' · narrow side ' + this.fmt(inner);
+    }
+    const status = clear < 0 ? "WON'T FIT" : clear < TIGHT ? 'TIGHT' : 'FITS';
+    const color = clear < 0 ? '#A32E1E' : clear < TIGHT ? '#B07A1E' : '#2F6B4F';
+    return { id: cp.id, name: cp.name, clear: clear, status: status, dotColor: color, math: math + '  ' + this.sgn(clear), orient: orient, cp: cp };
+  }
+
+  evalRoute(it) { return ROUTE.map((cp) => this.evalCp(cp, it)); }
+
+  worst(rows) {
+    let w = rows[0];
+    for (const r of rows) if (r.clear < w.clear) w = r;
+    return w;
+  }
+
+  cpSpec(cp) {
+    if (cp.kind === 'door') return this.fmt(cp.w) + ' wide · ' + this.fmt(cp.ht) + ' tall';
+    if (cp.kind === 'car') return 'Car ' + this.fmt(cp.w) + ' × ' + this.fmt(cp.dp) + ' · door ' + this.fmt(cp.doorW);
+    return 'Corridors ' + this.fmt(cp.w1) + ' and ' + this.fmt(cp.w2);
+  }
+
+  pick = (id) => () => this.setState({ itemId: id, custom: null });
+
+  paste = () => {
+    if (this.state.pasted) { this.setState({ pasted: false, itemId: null }); return; }
+    this.setState({ pasted: true, itemId: 'sofa', custom: null });
+  };
+
+  runCheck = () => {
+    if (!this.item()) return;
+    this.setState({ screen: 'computing' });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ screen: 'verdict' }), 1500);
+  };
+
+  runManual = () => {
+    const l = parseFloat(this.state.manL), d = parseFloat(this.state.manD), h = parseFloat(this.state.manH);
+    if (!(l > 0 && d > 0 && h > 0)) return;
+    const k = this.state.units === 'in' ? 1 : 1 / 2.54;
+    this.setState({ custom: { id: 'custom', name: 'Your item', retailer: 'MANUAL', l: l * k, d: d * k, h: h * k, legs: 2 }, screen: 'computing' });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ screen: 'verdict' }), 1500);
+  };
+
+  keyPress = (k) => () => {
+    const inCp = this.state.screen === 'addcp';
+    const f = inCp ? this.state.cpFocus : this.state.manFocus;
+    const map = inCp ? { a: 'cpA', b: 'cpB' } : { l: 'manL', d: 'manD', h: 'manH' };
+    const key = map[f];
+    let v = this.state[key] || '';
+    if (k === '\u232b') v = v.slice(0, -1);
+    else if (k === '.') { if (!v.includes('.')) v = (v || '0') + '.'; }
+    else if (v.replace('.', '').length < 4) v = v + k;
+    this.setState({ [key]: v });
+  };
+
+  workaroundsFor(rows, it) {
+    const w = this.worst(rows);
+    const legs = it.legs || 2;
+    if (w.clear < 0) {
+      return [
+        { n: '01', title: 'Strip it down first', body: 'Legs and back cushions off gives you about ' + this.fmt(legs) + ' of depth back. That still leaves you ' + this.fmt(Math.abs(w.clear) - legs) + ' short, so it is not the answer on its own.' },
+        { n: '02', title: 'You cannot widen this one', body: w.cp.kind === 'door' && w.cp.name.indexOf('Living') === 0 ? 'The last opening is cased with no door in it — there is nothing to unscrew. Removing the trim is a carpentry job, not a delivery-day fix.' : 'This checkpoint has no removable hardware. Treat the measurement as fixed.' },
+        { n: '03', title: 'Go around', body: 'Your balcony slider is ' + this.fmt(60) + ' wide. Two people and a lift over the rail is a real option, and it is how this size usually gets in.' },
+        { n: '04', title: 'Or size down', body: 'The same range in a two-seat needs ' + this.fmt(29) + ' of cross-section. That clears every checkpoint on this route with room to spare.' }
+      ];
+    }
+    if (w.clear < TIGHT) {
+      return [
+        { n: '01', title: 'Pull the legs before you start', body: 'Roughly ' + this.fmt(legs) + ', and it takes five minutes in the hallway rather than five minutes wedged in a doorway.' },
+        { n: '02', title: 'Take the front door off its hinges', body: 'Worth about ' + this.fmt(1.5) + ' at that checkpoint. At ' + this.fmt(w.clear) + ' of clearance you want the margin.' },
+        { n: '03', title: 'Pad the trim', body: 'At this clearance you will touch the frame. A moving blanket taped to the jamb is cheaper than paint.' }
+      ];
+    }
+    return [
+      { n: '01', title: 'Nothing needs doing', body: 'Tightest point on the route is ' + w.name.toLowerCase() + ' at ' + this.fmt(w.clear) + ' of clearance. That is comfortable for two people carrying.' },
+      { n: '02', title: 'Still walk it once', body: 'Coat hooks, radiators and a hallway table are the things our numbers cannot see. Clear the path the night before.' }
+    ];
+  }
+
+  renderVals() {
+    const s = this.state;
+    const scr = s.screen;
+    const it = this.item();
+    const rows = it ? this.evalRoute(it) : [];
+    const worst = rows.length ? this.worst(rows) : null;
+    const kindDef = CP_KINDS.find((k) => k.id === s.cpKind);
+    const onb = ONB[s.step];
+    const u = s.units === 'in' ? ' in' : ' cm';
+
+    const verdictWord = worst ? worst.status : '';
+    const verdictColor = worst ? worst.dotColor : '#1B1916';
+    const sub = worst
+      ? worst.clear < 0
+        ? 'It gets as far as the ' + worst.name.toLowerCase() + ' and stops ' + this.fmt(Math.abs(worst.clear)) + ' short. Everything before that is fine.'
+        : worst.clear < TIGHT
+          ? 'It goes in, but the ' + worst.name.toLowerCase() + ' leaves you only ' + this.fmt(worst.clear) + '. Plan for it rather than hoping.'
+          : 'Clear the whole way. Tightest point is the ' + worst.name.toLowerCase() + ' at ' + this.fmt(worst.clear) + '.'
+      : '';
+
+    const blockerMath = worst ? [
+      { label: 'Opening', value: this.fmt(worst.cp.kind === 'door' ? worst.cp.w : worst.cp.kind === 'car' ? worst.cp.ceil : Math.min(worst.cp.w1, worst.cp.w2)), color: '#1B1916' },
+      { label: 'Item needs', value: this.fmt(worst.cp.kind === 'car' ? it.l : Math.min(it.d, it.h)), color: '#1B1916' },
+      { label: worst.clear < 0 ? 'Short by' : 'Clearance', value: this.fmt(Math.abs(worst.clear)), color: verdictColor },
+      { label: 'Verdict at this point', value: worst.status, color: verdictColor }
+    ] : [];
+
+    return {
+      isOnboard: scr === 'onboard', isHome: scr === 'home', isAddCp: scr === 'addcp', isItem: scr === 'item',
+      isComputing: scr === 'computing', isVerdict: scr === 'verdict', isWhy: scr === 'why',
+      isHistory: scr === 'history', isSettings: scr === 'settings', isPaywall: scr === 'paywall',
+      showTabs: scr === 'home' || scr === 'history' || scr === 'settings',
+
+      onbTitle: onb.title, onbBody: onb.body, onbFacts: onb.facts, onbCta: onb.cta,
+      onbDots: ONB.map((_, i) => ({ bg: i === s.step ? '#1B1916' : 'rgba(27,25,22,.18)' })),
+      onbNext: () => (s.step < 2 ? this.setState({ step: s.step + 1 }) : this.setState({ screen: 'home' })),
+
+      goHome: this.go('home'), toItem: this.go('item'), toAddCp: this.go('addcp'),
+      toSettings: this.go('settings'), toWhy: this.go('why'), toVerdict: this.go('verdict'),
+      toPaywall: this.go('paywall'), backFromPaywall: () => this.setState({ screen: worst ? 'verdict' : 'settings' }),
+
+      routeList: ROUTE.map((cp) => ({ name: cp.name, kindLabel: cp.kindLabel, spec: this.cpSpec(cp), note: cp.note, tap: this.go('addcp') })),
+
+      cpKinds: CP_KINDS.map((k) => ({
+        label: k.label, tap: () => this.setState({ cpKind: k.id, cpFocus: 'a' }),
+        bg: k.id === s.cpKind ? '#1B1916' : 'transparent',
+        fg: k.id === s.cpKind ? '#F5F1EA' : '#1B1916',
+        border: k.id === s.cpKind ? '#1B1916' : 'rgba(27,25,22,.18)'
+      })),
+      cpFieldsLabel: kindDef.note,
+      cpFields: kindDef.fields.map(([label, f]) => {
+        const v = f === 'a' ? s.cpA : s.cpB;
+        return { label: label, display: v ? v + u : '—', valColor: v ? '#1B1916' : '#CFC7BC', border: s.cpFocus === f ? '#C05A38' : 'rgba(27,25,22,.14)', tap: () => this.setState({ cpFocus: f }) };
+      }),
+      keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', '\u232b'].map((k) => ({ label: k, tap: this.keyPress(k) })),
+      saveCp: () => (s.cpA && s.cpB ? this.setState({ screen: 'home', cpA: '', cpB: '', cpFocus: 'a' }) : null),
+      saveCpLabel: s.cpA && s.cpB ? 'Save checkpoint' : 'Enter both measurements',
+      saveCpBg: s.cpA && s.cpB ? '#1B1916' : '#E3DCD1',
+      saveCpFg: s.cpA && s.cpB ? '#F5F1EA' : '#A39B91',
+
+      isTabUrl: s.tab === 'url', isTabManual: s.tab === 'manual',
+      tabUrl: () => this.setState({ tab: 'url' }), tabManual: () => this.setState({ tab: 'manual' }),
+      tabUrlFg: s.tab === 'url' ? '#1B1916' : '#A39B91', tabUrlBorder: s.tab === 'url' ? '#C05A38' : 'transparent',
+      tabManFg: s.tab === 'manual' ? '#1B1916' : '#A39B91', tabManBorder: s.tab === 'manual' ? '#C05A38' : 'transparent',
+      urlText: s.pasted ? 'article.com/product/grove-3-seat-sofa' : 'Paste the product link',
+      urlColor: s.pasted ? '#1B1916' : '#CFC7BC',
+      pasteLabel: s.pasted ? 'Clear' : 'Paste', doPaste: this.paste,
+      showExtract: s.pasted && !!it,
+      pickedName: it ? it.name : '', pickedMeta: it ? it.retailer + (it.price ? ' · ' + it.price : '') : '',
+      pickedDims: it ? [{ label: 'Length', value: this.fmt(it.l) }, { label: 'Depth', value: this.fmt(it.d) }, { label: 'Height', value: this.fmt(it.h) }] : [],
+      itemChoices: ITEMS.map((i) => ({
+        name: i.name, retailer: i.retailer, dims: this.fmt(i.l) + ' × ' + this.fmt(i.d) + ' × ' + this.fmt(i.h),
+        tap: this.pick(i.id), bg: !s.custom && s.itemId === i.id ? '#EFE9DF' : '#fff',
+        border: !s.custom && s.itemId === i.id ? '#C05A38' : 'rgba(27,25,22,.12)'
+      })),
+      runCheck: this.runCheck, runBg: it ? '#1B1916' : '#E3DCD1', runFg: it ? '#F5F1EA' : '#A39B91',
+
+      manFields: [['Length', 'l', s.manL], ['Depth', 'd', s.manD], ['Height', 'h', s.manH]].map(([label, f, v]) => ({
+        label: label, display: v ? v : '—', valColor: v ? '#1B1916' : '#CFC7BC',
+        border: s.manFocus === f ? '#C05A38' : 'rgba(27,25,22,.14)', tap: () => this.setState({ manFocus: f })
+      })),
+      runManual: this.runManual,
+      runManBg: s.manL && s.manD && s.manH ? '#1B1916' : '#E3DCD1',
+      runManFg: s.manL && s.manD && s.manH ? '#F5F1EA' : '#A39B91',
+
+      computeLine: 'Walking the route\u2026',
+      computeSteps: ROUTE.map((cp, i) => ({ name: cp.kindLabel, mark: i < 4 ? 'ok' : '\u2026', color: i < 4 ? '#79726A' : '#C05A38' })),
+
+      verdictItemName: it ? it.name.toUpperCase() + ' \u00b7 ' + this.fmt(it.d) + ' DEEP' : '',
+      verdictWord: verdictWord, verdictColor: verdictColor, verdictSub: sub,
+      confidenceLine: worst ? 'Confidence high \u00b7 tolerance \u00b10.6 in on hand measurements' : '',
+      verdictRows: rows,
+      whyCta: worst && worst.clear >= TIGHT ? 'What to watch for' : 'Why, and what to do',
+
+      blockerHeading: worst ? (worst.clear < 0 ? 'THE BLOCKER' : worst.clear < TIGHT ? 'THE TIGHT SPOT' : 'THE TIGHTEST POINT') : '',
+      blockerName: worst ? worst.name : '',
+      blockerMath: blockerMath,
+      toleranceNote: worst ? worst.orient + ' Hand measurements carry \u00b10.6 in either way, which is why we call anything under ' + this.fmt(TIGHT) + ' tight rather than fine.' : '',
+      workarounds: it ? this.workaroundsFor(rows, it) : [],
+
+      historyRows: HISTORY.map((h) => ({ name: h.name, dims: h.dims + (s.units === 'in' ? ' in' : ''), date: h.date, verdict: h.verdict, color: h.color, tap: this.go('verdict') })),
+
+      setInches: () => this.setState({ units: 'in' }), setCm: () => this.setState({ units: 'cm' }),
+      inBg: s.units === 'in' ? '#1B1916' : 'transparent', inFg: s.units === 'in' ? '#F5F1EA' : '#1B1916',
+      cmBg: s.units === 'cm' ? '#1B1916' : 'transparent', cmFg: s.units === 'cm' ? '#F5F1EA' : '#1B1916',
+      settingRows: [
+        { label: 'Home profiles', value: '1 saved', tap: this.go('home') },
+        { label: 'Measurement tolerance', value: '\u00b10.6 in', tap: this.go('settings') },
+        { label: 'Warn below', value: this.fmt(TIGHT), tap: this.go('settings') },
+        { label: 'Retailers we can read', value: '5', tap: this.go('settings') }
+      ],
+
+      plans: [
+        { name: 'Free', price: '$0', desc: 'One full check and verdict. Nothing saved.', fg: '#79726A', sub: '#A39B91', bg: '#fff', border: 'rgba(27,25,22,.12)', showTag: false, tag: '' },
+        { name: 'Lifetime', price: '$4.99', desc: 'Unlimited checks, saved home profile, every workaround. One payment, no subscription.', fg: '#1B1916', sub: '#79726A', bg: '#EFE9DF', border: '#C05A38', showTag: true, tag: 'WHAT MOST PEOPLE PICK' },
+        { name: 'Pro', price: '$19/mo', desc: 'Multiple properties, client-shareable PDF reports, team seats. For movers and designers.', fg: '#79726A', sub: '#A39B91', bg: '#fff', border: 'rgba(27,25,22,.12)', showTag: true, tag: 'COMING LATER' }
+      ],
+      payCta: 'Unlock for $4.99',
+
+      tabs: [
+        { label: 'HOME', tap: this.go('home'), color: scr === 'home' ? '#1B1916' : '#A39B91', bar: scr === 'home' ? '#C05A38' : 'transparent' },
+        { label: 'HISTORY', tap: this.go('history'), color: scr === 'history' ? '#1B1916' : '#A39B91', bar: scr === 'history' ? '#C05A38' : 'transparent' },
+        { label: 'SETTINGS', tap: this.go('settings'), color: scr === 'settings' ? '#1B1916' : '#A39B91', bar: scr === 'settings' ? '#C05A38' : 'transparent' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
