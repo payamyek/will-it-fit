@@ -1,4 +1,5 @@
 import type { Item } from '@/core/geometry';
+import { findRetailer } from '@/core/extraction/retailers';
 
 export type ExtractedProduct = {
   name: string;
@@ -12,17 +13,27 @@ export type ExtractedProduct = {
  * Native's `fetch` isn't subject to browser CORS, so we can fetch the pasted
  * URL directly and look for structured data (JSON-LD `Product` schema)
  * embedded in the HTML. This is explicitly best-effort: real per-retailer
- * scraping is fragile and carries ToS exposure (PRD Risk 5), so this targets
- * the general structured-data pattern rather than hardcoded per-site rules.
- * Returns null on any failure — callers fall back to sample items or manual
- * entry.
+ * scraping is fragile and carries ToS exposure (PRD Risk 5), so the default
+ * path targets the general structured-data pattern rather than hardcoded
+ * per-site rules. `retailers.ts` is the extension point for retailers whose
+ * pages need more than that — see RetailerAdapter there. Returns null on any
+ * failure — callers fall back to sample items or manual entry.
  */
 export async function parseProductPage(url: string): Promise<ExtractedProduct | null> {
+  const retailer = findRetailer(url);
+
+  if (retailer?.extract) {
+    const result = await retailer.extract(url);
+    if (result) return result;
+  }
+
   try {
     const res = await fetch(url);
     if (!res.ok) return null;
     const html = await res.text();
-    return extractFromHtml(html);
+    const result = extractFromHtml(html);
+    if (!result) return null;
+    return result.retailer ? result : { ...result, retailer: retailer?.name };
   } catch {
     return null;
   }

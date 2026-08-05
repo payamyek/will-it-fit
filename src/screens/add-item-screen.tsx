@@ -11,6 +11,7 @@ import { ThemedText } from '@/components/themed-text';
 import { Colors, Radius, Spacing } from '@/constants/theme';
 import type { Item } from '@/core/geometry';
 import { parseProductPage, type ExtractedProduct } from '@/core/extraction/parse-product-page';
+import { RETAILERS } from '@/core/extraction/retailers';
 import { toInches, unitLabel } from '@/core/units/convert';
 import { applyKeypadInput, type KeypadKey } from '@/core/units/keypad-input';
 import { SAMPLE_ITEMS } from '@/screens/shared/sample-items';
@@ -166,8 +167,12 @@ export function AddItemScreen({ onSubmit, onBack }: AddItemScreenProps) {
             )}
 
             <ThemedText type="caption" themeColor="faint">
-              We can usually read structured product data from Article, Joybird, Wayfair, West Elm, and IKEA — most other
-              pages will need manual entry.
+              We recognize {RETAILERS.length} retailers, including{' '}
+              {RETAILERS.slice(0, 3)
+                .map((r) => r.name)
+                .join(', ')}
+              , and can usually read structured product data straight off their pages — most other pages will need
+              manual entry.
             </ThemedText>
 
             <View style={styles.sampleList}>

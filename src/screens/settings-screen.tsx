@@ -6,6 +6,7 @@ import { MeasurementText } from '@/components/ui/measurement-text';
 import { SegmentedControl } from '@/components/ui/segmented-control';
 import { ThemedText } from '@/components/themed-text';
 import { Colors, Spacing } from '@/constants/theme';
+import { RETAILERS } from '@/core/extraction/retailers';
 import { TIGHT } from '@/core/geometry';
 import { formatMeasurement, type Units } from '@/core/units/convert';
 import { DISCLAIMER } from '@/screens/shared/geometry-copy';
@@ -23,7 +24,7 @@ export function SettingsScreen({ units, onSetUnits, homeProfileCount, isLifetime
     { label: 'Home profiles', value: `${homeProfileCount} saved` },
     { label: 'Measurement tolerance', value: '±0.6 in' },
     { label: 'Warn below', value: formatMeasurement(TIGHT, 'in') },
-    { label: 'Retailers we can read', value: '5' },
+    { label: 'Retailers we can read', value: String(RETAILERS.length) },
   ];
 
   return (
