@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/button';
 import { ChipPicker } from '@/components/ui/segmented-control';
@@ -133,7 +134,7 @@ export function AddCheckpointScreen({ editingCheckpoint, onDone, onBack }: AddCh
   };
 
   return (
-    <View style={styles.screen}>
+    <SafeAreaView style={styles.screen} edges={['top']}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <Pressable onPress={onBack} hitSlop={8} style={styles.backLink}>
           <ThemedText type="body" themeColor="terracotta">
@@ -176,7 +177,7 @@ export function AddCheckpointScreen({ editingCheckpoint, onDone, onBack }: AddCh
       <View style={styles.footer}>
         <Button label={missingCountLabel} onPress={handleSave} disabled={!allFilled} />
       </View>
-    </View>
+    </SafeAreaView>
   );
 }
 

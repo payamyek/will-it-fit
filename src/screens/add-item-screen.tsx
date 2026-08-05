@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -91,7 +92,7 @@ export function AddItemScreen({ onSubmit, onBack }: AddItemScreenProps) {
   };
 
   return (
-    <View style={styles.screen}>
+    <SafeAreaView style={styles.screen} edges={['top']}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <Pressable onPress={onBack} hitSlop={8} style={styles.backLink}>
           <ThemedText type="body" themeColor="terracotta">
@@ -239,7 +240,7 @@ export function AddItemScreen({ onSubmit, onBack }: AddItemScreenProps) {
           onPress={handleSubmit}
         />
       </View>
-    </View>
+    </SafeAreaView>
   );
 }
 
