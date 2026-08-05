@@ -1,0 +1,87 @@
+import { useEffect, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { ThemedText } from '@/components/themed-text';
+import { MeasurementText } from '@/components/ui/measurement-text';
+import { Colors, Spacing } from '@/constants/theme';
+import type { SavedCheckpoint } from '@/core/models/home-profile';
+import { CHECKPOINT_KIND_LABEL } from '@/screens/shared/checkpoint-copy';
+
+const COMPUTE_DELAY_MS = 1500;
+
+type ComputingScreenProps = {
+  checkpoints: SavedCheckpoint[];
+  onDone: () => void;
+};
+
+/**
+ * In production the maths is instant — this beat is deliberate per
+ * AGENTS.md: an instant verdict on a high-anxiety question reads as
+ * unconsidered.
+ */
+export function ComputingScreen({ checkpoints, onDone }: ComputingScreenProps) {
+  const [checkedCount, setCheckedCount] = useState(0);
+
+  useEffect(() => {
+    const stepDelay = checkpoints.length > 0 ? COMPUTE_DELAY_MS / (checkpoints.length + 1) : COMPUTE_DELAY_MS;
+    const timers = checkpoints.map((_, i) => setTimeout(() => setCheckedCount(i + 1), stepDelay * (i + 1)));
+    const finalTimer = setTimeout(onDone, COMPUTE_DELAY_MS);
+    return () => {
+      timers.forEach(clearTimeout);
+      clearTimeout(finalTimer);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return (
+    <SafeAreaView style={styles.safeArea}>
+      <View style={styles.content}>
+        <MeasurementText size="eyebrow" themeColor="terracotta">
+          CHECKING
+        </MeasurementText>
+        <ThemedText type="screenTitle" style={styles.title}>
+          Walking the route…
+        </ThemedText>
+
+        <View style={styles.list}>
+          {checkpoints.map((cp, i) => (
+            <View key={cp.id} style={styles.row}>
+              <ThemedText type="rowTitle" themeColor="ink2">
+                {CHECKPOINT_KIND_LABEL[cp.kind]}
+              </ThemedText>
+              <MeasurementText size="inline" themeColor={i < checkedCount ? 'fits' : 'faint'}>
+                {i < checkedCount ? 'ok' : '…'}
+              </MeasurementText>
+            </View>
+          ))}
+        </View>
+      </View>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: Colors.paper,
+  },
+  content: {
+    flex: 1,
+    padding: Spacing.s24,
+    justifyContent: 'center',
+    gap: Spacing.s24,
+  },
+  title: {
+    marginBottom: Spacing.s8,
+  },
+  list: {
+    width: 220,
+    gap: Spacing.s12,
+  },
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+});

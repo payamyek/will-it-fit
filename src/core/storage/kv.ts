@@ -1,15 +1,18 @@
-import { Storage } from 'expo-sqlite/kv-store';
+// Polyfills `globalThis.localStorage` on native with a SQLite-backed
+// implementation (safer against partial writes than AsyncStorage); a no-op
+// on web, where the browser's own localStorage is used. Deliberately not
+// `Storage` from `expo-sqlite/kv-store` directly — that pulls in a wasm
+// SQLite build for web that Metro can't bundle without extra (alpha-status)
+// wasm/COEP setup this app doesn't need for a small persisted JSON blob.
+import 'expo-sqlite/localStorage/install';
 import type { StateStorage } from 'zustand/middleware';
 
-/**
- * AsyncStorage-compatible, SQLite-backed key/value store — chosen over
- * community AsyncStorage (less safety guarantee against partial writes) and
- * MMKV (unjustified extra native dependency at this data volume). Wrapped as
- * a Zustand `StateStorage` adapter; schema versioning is handled by the
- * persist middleware's own `version`/`migrate` options in the app store.
- */
 export const kvStorage: StateStorage = {
-  getItem: (name) => Storage.getItem(name),
-  setItem: (name, value) => Storage.setItem(name, value),
-  removeItem: (name) => Storage.removeItem(name),
+  getItem: (name) => globalThis.localStorage.getItem(name),
+  setItem: (name, value) => {
+    globalThis.localStorage.setItem(name, value);
+  },
+  removeItem: (name) => {
+    globalThis.localStorage.removeItem(name);
+  },
 };

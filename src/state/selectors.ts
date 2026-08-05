@@ -13,3 +13,4 @@ export const useHistory = () => useAppStore((s) => s.history);
 
 export const useDraftCheckpoint = () => useAppStore((s) => s.draftCheckpoint);
 export const useCurrentItem = () => useAppStore((s) => s.currentItem);
+export const useCurrentItemName = () => useAppStore((s) => s.currentItemName);

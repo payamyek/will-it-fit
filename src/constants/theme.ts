@@ -9,8 +9,6 @@
 
 import '@/global.css';
 
-import { Platform } from 'react-native';
-
 export const Colors = {
   // Route Ledger palette
   paper: '#F5F1EA',
@@ -30,54 +28,9 @@ export const Colors = {
   fits: '#2F6B4F',
   tight: '#B07A1E',
   wontFit: '#A32E1E',
-
-  // Legacy aliases — consumed only by the default Expo boilerplate
-  // (app-tabs, index/explore screens, hint-row, web-badge, collapsible),
-  // which the app-shell rebuild replaces. Remove alongside that work.
-  get text() {
-    return this.ink;
-  },
-  get background() {
-    return this.paper;
-  },
-  get backgroundElement() {
-    return this.panel;
-  },
-  get backgroundSelected() {
-    return this.panelAlt;
-  },
-  get textSecondary() {
-    return this.muted;
-  },
 } as const;
 
 export type ThemeColor = keyof typeof Colors;
-
-/** System fonts — used only by boilerplate not yet re-skinned. New V1 work uses FontFamily below. */
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
-  },
-});
 
 /**
  * Space Grotesk (prose/UI) + Space Mono (every measurement, unit, and
@@ -136,22 +89,9 @@ export const Spacing = {
   s26: 26,
   s28: 28,
   s30: 30,
-
-  // Legacy aliases — consumed only by the default Expo boilerplate (see
-  // Colors above). Remove alongside that work.
-  half: 2,
-  one: 4,
-  two: 8,
-  three: 16,
-  four: 24,
-  five: 32,
-  six: 64,
 } as const;
 
 /** Squared throughout, including buttons. */
 export const Radius = 4;
 
 export const ScreenPadding = 24;
-
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
-export const MaxContentWidth = 800;

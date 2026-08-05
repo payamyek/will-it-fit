@@ -27,6 +27,7 @@ type PersistedSlice = {
 type TransientSlice = {
   draftCheckpoint: (Partial<Checkpoint> & { name?: string }) | null;
   currentItem: Item | null;
+  currentItemName: string | null;
 };
 
 type Actions = {
@@ -35,7 +36,7 @@ type Actions = {
   unlockLifetime: () => void;
   markFreeCheckUsed: () => void;
   setDraftCheckpoint: (draft: TransientSlice['draftCheckpoint']) => void;
-  setCurrentItem: (item: Item | null) => void;
+  setCurrentItem: (item: Item | null, name?: string | null) => void;
   upsertHomeProfile: (profile: HomeProfile) => void;
   removeHomeProfile: (id: string) => void;
   setActiveProfile: (id: string | null) => void;
@@ -60,13 +61,14 @@ export const useAppStore = create<AppState>()(
 
       draftCheckpoint: null,
       currentItem: null,
+      currentItemName: null,
 
       setUnits: (units) => set({ units }),
       completeOnboarding: () => set({ hasOnboarded: true }),
       unlockLifetime: () => set({ entitlement: 'lifetime' }),
       markFreeCheckUsed: () => set({ freeCheckUsed: true }),
       setDraftCheckpoint: (draftCheckpoint) => set({ draftCheckpoint }),
-      setCurrentItem: (currentItem) => set({ currentItem }),
+      setCurrentItem: (currentItem, name = null) => set({ currentItem, currentItemName: name }),
 
       upsertHomeProfile: (profile) =>
         set((state) => {

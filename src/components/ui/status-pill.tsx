@@ -4,13 +4,13 @@ import { ThemedText } from '@/components/themed-text';
 import { Colors, Spacing, type ThemeColor } from '@/constants/theme';
 import type { Status } from '@/core/geometry';
 
-const STATUS_LABEL: Record<Status, string> = {
+export const STATUS_LABEL: Record<Status, string> = {
   FITS: 'FITS',
   TIGHT: 'TIGHT',
   WONT_FIT: "WON'T FIT",
 };
 
-const STATUS_COLOR: Record<Status, ThemeColor> = {
+export const STATUS_COLOR: Record<Status, ThemeColor> = {
   FITS: 'fits',
   TIGHT: 'tight',
   WONT_FIT: 'wontFit',

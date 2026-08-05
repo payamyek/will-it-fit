@@ -10,6 +10,8 @@ type TimelineRowProps = {
   /** @default Colors.ink */
   dotColor?: string;
   kindLabel?: string;
+  /** Overrides `kindLabel` with a custom element — e.g. a colored status word on the Verdict screen. */
+  headerRight?: ReactNode;
   spec?: string;
   note?: string;
   /** Omits the connector below the dot for the last row in a list. */
@@ -18,7 +20,7 @@ type TimelineRowProps = {
 };
 
 /** A single stop on the route: hollow dot + connector, name, kind/spec/note. */
-export function TimelineRow({ title, dotColor = Colors.ink, kindLabel, spec, note, isLast, children }: TimelineRowProps) {
+export function TimelineRow({ title, dotColor = Colors.ink, kindLabel, headerRight, spec, note, isLast, children }: TimelineRowProps) {
   return (
     <View style={styles.row}>
       <View style={styles.rail}>
@@ -28,11 +30,12 @@ export function TimelineRow({ title, dotColor = Colors.ink, kindLabel, spec, not
       <View style={styles.content}>
         <View style={styles.headerLine}>
           <ThemedText type="rowTitle">{title}</ThemedText>
-          {kindLabel ? (
-            <MeasurementText size="inline" themeColor="faint">
-              {kindLabel}
-            </MeasurementText>
-          ) : null}
+          {headerRight ??
+            (kindLabel ? (
+              <MeasurementText size="inline" themeColor="faint">
+                {kindLabel}
+              </MeasurementText>
+            ) : null)}
         </View>
         {spec ? (
           <MeasurementText size="inline" themeColor="terracotta">
