@@ -29,14 +29,18 @@ const styles = StyleSheet.create({
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
+    gap: 8,
   },
   key: {
-    width: '33.333%',
+    width: '31%',
+    flexGrow: 1,
     minHeight: 56,
     alignItems: 'center',
     justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: Colors.rule,
   },
   keyPressed: {
-    backgroundColor: Colors.panelAlt,
+    backgroundColor: Colors.surface,
   },
 });

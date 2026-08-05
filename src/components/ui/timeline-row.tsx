@@ -19,8 +19,8 @@ type TimelineRowProps = {
   children?: ReactNode;
 };
 
-/** A single stop on the route: hollow dot + connector, name, kind/spec/note. */
-export function TimelineRow({ title, dotColor = Colors.ink, kindLabel, headerRight, spec, note, isLast, children }: TimelineRowProps) {
+/** A single stop on the route: hollow square + connector, name, kind/spec/note. */
+export function TimelineRow({ title, dotColor = Colors.wall, kindLabel, headerRight, spec, note, isLast, children }: TimelineRowProps) {
   return (
     <View style={styles.row}>
       <View style={styles.rail}>
@@ -63,11 +63,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   dot: {
-    width: 9,
-    height: 9,
-    borderRadius: 5,
+    width: 7,
+    height: 7,
     borderWidth: 1,
-    backgroundColor: Colors.paper,
+    backgroundColor: 'transparent',
   },
   connector: {
     flex: 1,

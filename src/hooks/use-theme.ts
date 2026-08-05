@@ -1,6 +1,6 @@
 import { Colors } from '@/constants/theme';
 
-/** V1 "Route Ledger" ships a single fixed light palette — no dark variant yet. */
+/** "Aperture" ships a single fixed dark palette — no light variant. */
 export function useTheme() {
   return Colors;
 }

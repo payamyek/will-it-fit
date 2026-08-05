@@ -66,6 +66,32 @@ export function whyCta(blocker: CheckpointEvaluation): string {
   return blocker.clearance >= TIGHT ? 'What to watch for' : 'Why, and what to do';
 }
 
+/** The aperture screen's per-checkpoint note — richer than `orientationSentence`, grounded in the same numbers. */
+export function apertureNote(item: Item, evaluation: CheckpointEvaluation, units: Units): string {
+  const { checkpoint: cp, clearance } = evaluation;
+  const fmt = (v: number) => formatMeasurement(v, units);
+  const mc = minCross(item);
+
+  if (cp.kind === 'door') {
+    if (clearance < 0) {
+      return `Sweep the dial. Nothing gets below ${fmt(mc)}, and the opening is ${fmt(cp.w)}. There is no angle that works here — this is the checkpoint that decides the whole route.`;
+    }
+    return `Flat, it presents ${fmt(item.d)}. Turned on end it presents ${fmt(mc)}, which clears by ${fmt(clearance)}. Get to the working angle before you lift.`;
+  }
+
+  if (cp.kind === 'car') {
+    const diag = Math.sqrt(cp.w ** 2 + cp.dp ** 2);
+    if (evaluation.orientation === 'flat') {
+      return `Lays flat on the car diagonal with ${fmt(diag - item.l)} to spare.`;
+    }
+    return `At ${fmt(item.l)} long it will not lay flat on a ${fmt(diag)} diagonal. It has to be stood upright, and the car ceiling is ${fmt(cp.ceil)}. That works, but hold the doors and take your time.`;
+  }
+
+  const inner = Math.min(cp.w1, cp.w2);
+  const needs = inner - clearance;
+  return `The pivot needs ${fmt(needs)} against a narrow side of ${fmt(inner)}. Sliders under the feet, one person on each end, and swing the long axis into the wider corridor first.`;
+}
+
 /** Opening / Item needs values for the Why screen's 4-row readout card. */
 export function blockerReadout(item: Item, blocker: CheckpointEvaluation) {
   const { checkpoint: cp, clearance, status } = blocker;

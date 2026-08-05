@@ -29,8 +29,14 @@ export function SettingsScreen({ units, onSetUnits, homeProfileCount, isLifetime
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
       <ScrollView contentContainerStyle={styles.content}>
-        <ThemedText type="screenTitle">Settings</ThemedText>
+        <MeasurementText size="eyebrow" themeColor="terracotta">
+          SETTINGS
+        </MeasurementText>
+        <ThemedText type="screenTitle">How we measure</ThemedText>
 
+        <MeasurementText size="eyebrow" themeColor="faint" style={styles.sectionEyebrow}>
+          UNITS
+        </MeasurementText>
         <SegmentedControl
           options={[
             { value: 'in', label: 'Inches' },
@@ -39,14 +45,14 @@ export function SettingsScreen({ units, onSetUnits, homeProfileCount, isLifetime
           value={units}
           onChange={onSetUnits}
         />
-        <ThemedText type="caption" themeColor="faint">
-          Everything you have already saved converts. Nothing is re-entered.
-        </ThemedText>
 
-        <Card style={styles.infoCard}>
-          {rows.map((row, i) => (
-            <View key={row.label} style={[styles.infoRow, i > 0 && styles.infoRowBorder]}>
-              <ThemedText type="body" themeColor="ink2">
+        <MeasurementText size="eyebrow" themeColor="faint" style={styles.sectionEyebrow}>
+          TOLERANCES
+        </MeasurementText>
+        <View style={styles.infoRows}>
+          {rows.map((row) => (
+            <View key={row.label} style={styles.infoRow}>
+              <ThemedText type="body" themeColor="ivory">
                 {row.label}
               </ThemedText>
               <MeasurementText size="inline" themeColor="muted">
@@ -54,16 +60,19 @@ export function SettingsScreen({ units, onSetUnits, homeProfileCount, isLifetime
               </MeasurementText>
             </View>
           ))}
-        </Card>
+        </View>
 
         {!isLifetime && (
           <Pressable onPress={onUnlock}>
             <Card variant="terracottaTint" style={styles.upsellCard}>
-              <ThemedText type="rowTitle" themeColor="terracottaDark">
-                Unlock lifetime — $4.99
-              </ThemedText>
-              <ThemedText type="caption" themeColor="ink2">
-                Unlimited checks, saved home profile, every workaround. One payment, no subscription.
+              <View style={styles.upsellHeader}>
+                <ThemedText type="rowTitle">Unlimited checks, forever</ThemedText>
+                <MeasurementText size="large" themeColor="terracotta" style={{ fontSize: 14 }}>
+                  $4.99
+                </MeasurementText>
+              </View>
+              <ThemedText type="caption" themeColor="muted">
+                One payment. Saved profiles, every workaround, no subscription.
               </ThemedText>
             </Card>
           </Pressable>
@@ -85,34 +94,41 @@ export function SettingsScreen({ units, onSetUnits, homeProfileCount, isLifetime
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: Colors.paper,
+    backgroundColor: 'transparent',
   },
   content: {
     padding: Spacing.s24,
-    gap: Spacing.s16,
+    gap: Spacing.s12,
     paddingBottom: Spacing.s30,
   },
-  infoCard: {
-    gap: 0,
-    padding: 0,
+  sectionEyebrow: {
+    marginTop: Spacing.s14,
+  },
+  infoRows: {
+    borderTopWidth: 1,
+    borderTopColor: Colors.ruleStrong,
   },
   infoRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: Spacing.s16,
     paddingVertical: Spacing.s14,
     minHeight: 44,
-  },
-  infoRowBorder: {
-    borderTopWidth: 1,
-    borderTopColor: Colors.ruleFaint,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.rule,
   },
   upsellCard: {
-    gap: Spacing.s6,
+    gap: Spacing.s7,
+    marginTop: Spacing.s14,
+  },
+  upsellHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'baseline',
+    gap: Spacing.s10,
   },
   footer: {
     gap: Spacing.s6,
-    marginTop: Spacing.s12,
+    marginTop: Spacing.s16,
   },
 });

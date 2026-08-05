@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
 import { MeasurementText } from '@/components/ui/measurement-text';
+import { RadialGlow } from '@/components/ui/radial-glow';
 import { Colors, Spacing } from '@/constants/theme';
 import type { SavedCheckpoint } from '@/core/models/home-profile';
 import { CHECKPOINT_KIND_LABEL } from '@/screens/shared/checkpoint-copy';
@@ -36,21 +37,22 @@ export function ComputingScreen({ checkpoints, onDone }: ComputingScreenProps) {
 
   return (
     <SafeAreaView style={styles.safeArea}>
+      <RadialGlow placement="center" />
       <View style={styles.content}>
-        <MeasurementText size="eyebrow" themeColor="terracotta">
-          CHECKING
-        </MeasurementText>
-        <ThemedText type="screenTitle" style={styles.title}>
-          Walking the route…
-        </ThemedText>
+        <View style={styles.emblem}>
+          <View style={styles.emblemJambs} />
+          <View style={styles.emblemCrossSection} />
+        </View>
+
+        <ThemedText type="screenTitle">Walking the route…</ThemedText>
 
         <View style={styles.list}>
           {checkpoints.map((cp, i) => (
             <View key={cp.id} style={styles.row}>
-              <ThemedText type="rowTitle" themeColor="ink2">
+              <MeasurementText size="eyebrow" themeColor="muted">
                 {CHECKPOINT_KIND_LABEL[cp.kind]}
-              </ThemedText>
-              <MeasurementText size="inline" themeColor={i < checkedCount ? 'fits' : 'faint'}>
+              </MeasurementText>
+              <MeasurementText size="eyebrow" themeColor={i < checkedCount ? 'fits' : 'terracotta'}>
                 {i < checkedCount ? 'ok' : '…'}
               </MeasurementText>
             </View>
@@ -64,20 +66,41 @@ export function ComputingScreen({ checkpoints, onDone }: ComputingScreenProps) {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: Colors.paper,
+    backgroundColor: 'transparent',
   },
   content: {
     flex: 1,
-    padding: Spacing.s24,
+    padding: Spacing.s26,
+    alignItems: 'center',
     justifyContent: 'center',
     gap: Spacing.s24,
   },
-  title: {
-    marginBottom: Spacing.s8,
+  emblem: {
+    width: 150,
+    height: 150,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  emblemJambs: {
+    position: 'absolute',
+    width: 120,
+    height: 150,
+    borderLeftWidth: 2,
+    borderRightWidth: 2,
+    borderColor: Colors.ruleStrong,
+  },
+  emblemCrossSection: {
+    position: 'absolute',
+    width: 150,
+    height: 96,
+    borderWidth: 1,
+    borderColor: Colors.terracotta,
+    backgroundColor: Colors.terracottaTint,
+    transform: [{ rotate: '-38deg' }],
   },
   list: {
-    width: 220,
-    gap: Spacing.s12,
+    width: 230,
+    gap: Spacing.s10,
   },
   row: {
     flexDirection: 'row',

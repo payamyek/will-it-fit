@@ -17,6 +17,8 @@ import { useActiveProfile, useUnits } from '@/state/selectors';
 import { useAppStore } from '@/state/app-store';
 
 type CheckpointKind = 'door' | 'corner' | 'car';
+/** The design shows a 4th kind, Stairwell, but no geometry formula exists for it yet — it ships disabled. */
+type PickerKind = CheckpointKind | 'stair';
 
 type FieldDef = { key: string; label: string };
 
@@ -87,7 +89,8 @@ export function AddCheckpointScreen({ editingCheckpoint, onDone, onBack }: AddCh
   const fieldDefs = KIND_FIELDS[kind];
   const allFilled = fieldDefs.every((f) => (fields[f.key] ?? '').length > 0);
 
-  const handleKindChange = (nextKind: CheckpointKind) => {
+  const handleKindChange = (nextKind: PickerKind) => {
+    if (nextKind === 'stair') return;
     setKind(nextKind);
     setFields({});
     setFocusedKey(KIND_FIELDS[nextKind][0].key);
@@ -138,21 +141,29 @@ export function AddCheckpointScreen({ editingCheckpoint, onDone, onBack }: AddCh
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <Pressable onPress={onBack} hitSlop={8} style={styles.backLink}>
           <ThemedText type="body" themeColor="terracotta">
-            ← Back
+            ← Home
           </ThemedText>
         </Pressable>
 
-        <ThemedText type="screenTitle">{editingCheckpoint ? 'Edit checkpoint' : 'Add a checkpoint'}</ThemedText>
-        <ThemedText type="body" themeColor="muted" style={styles.guidance}>
-          Round down if you are unsure — we would rather warn you twice.
-        </ThemedText>
+        <ThemedText type="screenTitle">{editingCheckpoint ? 'Edit checkpoint' : 'New checkpoint'}</ThemedText>
 
-        <ChipPicker
-          options={(Object.keys(KIND_LABEL) as CheckpointKind[]).map((k) => ({ value: k, label: KIND_LABEL[k] }))}
+        <MeasurementText size="eyebrow" themeColor="faint" style={styles.sectionEyebrow}>
+          WHAT IS IT
+        </MeasurementText>
+        <ChipPicker<PickerKind>
+          options={[
+            { value: 'door', label: 'Doorway' },
+            { value: 'corner', label: 'Hallway corner' },
+            { value: 'stair', label: 'Stairwell', disabled: true },
+            { value: 'car', label: 'Elevator' },
+          ]}
           value={kind}
           onChange={handleKindChange}
         />
 
+        <MeasurementText size="eyebrow" themeColor="faint" style={styles.sectionEyebrow}>
+          {KIND_HINT[kind]}
+        </MeasurementText>
         <View style={styles.fieldGrid}>
           {fieldDefs.map((f) => (
             <View key={f.key} style={styles.fieldSlot}>
@@ -167,10 +178,6 @@ export function AddCheckpointScreen({ editingCheckpoint, onDone, onBack }: AddCh
           ))}
         </View>
 
-        <MeasurementText size="eyebrow" themeColor="faint" style={styles.hint}>
-          {KIND_HINT[kind]}
-        </MeasurementText>
-
         <Keypad onPress={handleKeypadPress} />
       </ScrollView>
 
@@ -184,7 +191,7 @@ export function AddCheckpointScreen({ editingCheckpoint, onDone, onBack }: AddCh
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: Colors.paper,
+    backgroundColor: 'transparent',
   },
   content: {
     padding: Spacing.s24,
@@ -195,8 +202,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignSelf: 'flex-start',
   },
-  guidance: {
-    marginBottom: Spacing.s8,
+  sectionEyebrow: {
+    marginTop: Spacing.s6,
   },
   fieldGrid: {
     flexDirection: 'row',
@@ -207,12 +214,9 @@ const styles = StyleSheet.create({
     width: '47%',
     flexGrow: 1,
   },
-  hint: {
-    marginTop: -Spacing.s8,
-  },
   footer: {
     padding: Spacing.s24,
     borderTopWidth: 1,
-    borderTopColor: Colors.ruleFaint,
+    borderTopColor: Colors.rule,
   },
 });

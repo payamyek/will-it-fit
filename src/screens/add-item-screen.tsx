@@ -8,7 +8,7 @@ import { Keypad } from '@/components/ui/keypad';
 import { MeasurementText } from '@/components/ui/measurement-text';
 import { NumericField } from '@/components/ui/numeric-field';
 import { ThemedText } from '@/components/themed-text';
-import { Colors, Spacing } from '@/constants/theme';
+import { Colors, Radius, Spacing } from '@/constants/theme';
 import type { Item } from '@/core/geometry';
 import { parseProductPage, type ExtractedProduct } from '@/core/extraction/parse-product-page';
 import { toInches, unitLabel } from '@/core/units/convert';
@@ -100,16 +100,16 @@ export function AddItemScreen({ onSubmit, onBack }: AddItemScreenProps) {
           </ThemedText>
         </Pressable>
 
-        <ThemedText type="screenTitle">Add the item</ThemedText>
+        <ThemedText type="screenTitle">What are you buying?</ThemedText>
 
         <View style={styles.tabRow}>
           <Pressable onPress={() => setTab('url')} style={[styles.tab, tab === 'url' && styles.tabActive]}>
-            <ThemedText type="rowTitle" themeColor={tab === 'url' ? 'ink' : 'faint'}>
+            <ThemedText type="rowTitle" themeColor={tab === 'url' ? 'ivory' : 'faint'}>
               Paste a link
             </ThemedText>
           </Pressable>
           <Pressable onPress={() => setTab('manual')} style={[styles.tab, tab === 'manual' && styles.tabActive]}>
-            <ThemedText type="rowTitle" themeColor={tab === 'manual' ? 'ink' : 'faint'}>
+            <ThemedText type="rowTitle" themeColor={tab === 'manual' ? 'ivory' : 'faint'}>
               Enter dimensions
             </ThemedText>
           </Pressable>
@@ -122,7 +122,7 @@ export function AddItemScreen({ onSubmit, onBack }: AddItemScreenProps) {
                 value={url}
                 onChangeText={setUrl}
                 placeholder="paste a product page URL"
-                placeholderTextColor={Colors.placeholder}
+                placeholderTextColor={Colors.faint}
                 autoCapitalize="none"
                 autoCorrect={false}
                 keyboardType="url"
@@ -141,7 +141,7 @@ export function AddItemScreen({ onSubmit, onBack }: AddItemScreenProps) {
             {checking && <ActivityIndicator color={Colors.terracotta} />}
 
             {extraction && (
-              <Card variant="panelAlt" style={styles.extractionCard}>
+              <Card variant="surface" style={styles.extractionCard}>
                 <MeasurementText size="eyebrow" themeColor="faint">
                   PULLED FROM THE PRODUCT PAGE
                 </MeasurementText>
@@ -250,7 +250,7 @@ function DimReadout({ label, value, units }: { label: string; value: number; uni
       <MeasurementText size="eyebrow" themeColor="faint">
         {label}
       </MeasurementText>
-      <MeasurementText size="large" themeColor="ink">
+      <MeasurementText size="large" themeColor="ivory">
         {units === 'cm' ? Math.round(value * 2.54) : value.toFixed(1)}
       </MeasurementText>
     </View>
@@ -260,7 +260,7 @@ function DimReadout({ label, value, units }: { label: string; value: number; uni
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: Colors.paper,
+    backgroundColor: 'transparent',
   },
   content: {
     padding: Spacing.s24,
@@ -274,7 +274,7 @@ const styles = StyleSheet.create({
   tabRow: {
     flexDirection: 'row',
     borderBottomWidth: 1,
-    borderBottomColor: Colors.ruleFaint,
+    borderBottomColor: Colors.ruleStrong,
   },
   tab: {
     paddingVertical: Spacing.s12,
@@ -294,14 +294,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: Colors.rule,
-    borderRadius: 4,
+    borderColor: Colors.ruleStrong,
+    borderRadius: Radius,
     paddingHorizontal: Spacing.s12,
     minHeight: 44,
   },
   urlInput: {
     flex: 1,
-    color: Colors.ink,
+    color: Colors.ivory,
     paddingVertical: Spacing.s10,
   },
   urlAction: {
@@ -329,13 +329,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderWidth: 1,
     borderColor: Colors.rule,
-    borderRadius: 4,
+    borderRadius: Radius,
     padding: Spacing.s12,
     minHeight: 44,
   },
   sampleRowSelected: {
     borderColor: Colors.terracotta,
-    backgroundColor: Colors.panelAlt,
+    backgroundColor: Colors.terracottaTint,
   },
   sampleText: {
     gap: 2,
@@ -347,6 +347,6 @@ const styles = StyleSheet.create({
   footer: {
     padding: Spacing.s24,
     borderTopWidth: 1,
-    borderTopColor: Colors.ruleFaint,
+    borderTopColor: Colors.rule,
   },
 });

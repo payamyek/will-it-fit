@@ -2,26 +2,27 @@ import { StyleSheet, View, type ViewProps } from 'react-native';
 
 import { Colors, Radius, Spacing } from '@/constants/theme';
 
-type CardVariant = 'panel' | 'panelAlt' | 'terracottaTint';
+type CardVariant = 'surface' | 'terracottaTint';
 
 type CardProps = ViewProps & {
-  /** @default 'panel' */
+  /** @default 'surface' */
   variant?: CardVariant;
 };
 
-const VARIANT_BACKGROUND: Record<CardVariant, string> = {
-  panel: Colors.panel,
-  panelAlt: Colors.panelAlt,
-  terracottaTint: Colors.terracottaTint,
+const VARIANT_STYLE: Record<CardVariant, { backgroundColor: string; borderColor: string }> = {
+  surface: { backgroundColor: Colors.surface, borderColor: Colors.rule },
+  // Bordered-and-tinted, not filled — matches the paywall strip / settings upsell card.
+  terracottaTint: { backgroundColor: Colors.terracottaTint, borderColor: Colors.terracotta },
 };
 
-export function Card({ style, variant = 'panel', ...rest }: CardProps) {
-  return <View style={[styles.card, { backgroundColor: VARIANT_BACKGROUND[variant] }, style]} {...rest} />;
+export function Card({ style, variant = 'surface', ...rest }: CardProps) {
+  return <View style={[styles.card, VARIANT_STYLE[variant], style]} {...rest} />;
 }
 
 const styles = StyleSheet.create({
   card: {
     borderRadius: Radius,
+    borderWidth: 1,
     padding: Spacing.s16,
   },
 });

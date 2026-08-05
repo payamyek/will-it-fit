@@ -2,6 +2,8 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/button';
+import { MeasurementText } from '@/components/ui/measurement-text';
+import { RadialGlow } from '@/components/ui/radial-glow';
 import { ThemedText } from '@/components/themed-text';
 import { Colors, Spacing } from '@/constants/theme';
 
@@ -37,12 +39,14 @@ type PaywallScreenProps = {
 export function PaywallScreen({ onUnlock }: PaywallScreenProps) {
   return (
     <SafeAreaView style={styles.safeArea}>
+      <RadialGlow placement="top" />
       <ScrollView contentContainerStyle={styles.content}>
         <ThemedText type="display" style={styles.title}>
           One return costs more than this app.
         </ThemedText>
         <ThemedText type="body" themeColor="muted">
-          Sending a sofa back runs a retailer $55–$108, and you eat the redelivery wait either way.
+          Sending a sofa back runs the retailer $55 to $108, and reverse logistics can hit 150% of the original delivery
+          charge. You still wait either way.
         </ThemedText>
 
         <View style={styles.plans}>
@@ -51,22 +55,27 @@ export function PaywallScreen({ onUnlock }: PaywallScreenProps) {
               key={plan.name}
               style={[
                 styles.plan,
-                { borderColor: plan.highlighted ? Colors.terracotta : Colors.rule, backgroundColor: plan.highlighted ? Colors.panelAlt : Colors.panel },
+                {
+                  borderColor: plan.highlighted ? Colors.terracotta : Colors.ruleStrong,
+                  backgroundColor: plan.highlighted ? Colors.terracottaTint : 'transparent',
+                },
               ]}>
               <View style={styles.planHeader}>
                 <ThemedText type="rowTitle">{plan.name}</ThemedText>
-                <ThemedText type="rowTitle" themeColor={plan.highlighted ? 'terracottaDark' : 'ink'}>
+                <MeasurementText size="large" themeColor="ivory" style={styles.planPrice}>
                   {plan.price}
-                </ThemedText>
+                </MeasurementText>
               </View>
-              {plan.tag && (
-                <ThemedText type="eyebrow" themeColor={plan.highlighted ? 'terracotta' : 'faint'}>
-                  {plan.tag}
-                </ThemedText>
-              )}
               <ThemedText type="caption" themeColor="muted">
                 {plan.desc}
               </ThemedText>
+              {plan.tag && (
+                <View style={[styles.tag, { borderColor: plan.highlighted ? Colors.terracotta : Colors.ruleStrong }]}>
+                  <ThemedText type="eyebrow" themeColor={plan.highlighted ? 'terracotta' : 'faint'}>
+                    {plan.tag}
+                  </ThemedText>
+                </View>
+              )}
             </View>
           ))}
         </View>
@@ -75,7 +84,7 @@ export function PaywallScreen({ onUnlock }: PaywallScreenProps) {
 
         <View style={styles.footerLinks}>
           <ThemedText type="caption" themeColor="faint">
-            Restore purchase
+            Restore
           </ThemedText>
           <ThemedText type="caption" themeColor="faint">
             Terms
@@ -92,7 +101,7 @@ export function PaywallScreen({ onUnlock }: PaywallScreenProps) {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: Colors.paper,
+    backgroundColor: 'transparent',
   },
   content: {
     padding: Spacing.s24,
@@ -107,13 +116,21 @@ const styles = StyleSheet.create({
   },
   plan: {
     borderWidth: 1,
-    borderRadius: 4,
     padding: Spacing.s16,
-    gap: Spacing.s6,
+    gap: Spacing.s8,
   },
   planHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+  },
+  planPrice: {
+    fontSize: 15,
+  },
+  tag: {
+    alignSelf: 'flex-start',
+    borderWidth: 1,
+    paddingHorizontal: Spacing.s7,
+    paddingVertical: Spacing.s5,
   },
   footerLinks: {
     flexDirection: 'row',

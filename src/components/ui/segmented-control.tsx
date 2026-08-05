@@ -11,7 +11,15 @@ type OptionPickerProps<T extends string> = {
   onChange: (value: T) => void;
 };
 
-/** Units toggle, tab switches — active segment inverts to ink fill. */
+type ChipOption<T extends string> = Option<T> & { disabled?: boolean };
+
+type ChipPickerProps<T extends string> = {
+  options: ChipOption<T>[];
+  value: T;
+  onChange: (value: T) => void;
+};
+
+/** Units toggle, tab switches — active segment inverts to ivory fill. */
 export function SegmentedControl<T extends string>({ options, value, onChange }: OptionPickerProps<T>) {
   return (
     <View style={styles.segmentedRow}>
@@ -22,7 +30,7 @@ export function SegmentedControl<T extends string>({ options, value, onChange }:
             key={opt.value}
             onPress={() => onChange(opt.value)}
             style={[styles.segment, active && styles.segmentActive]}>
-            <ThemedText type="rowTitle" style={{ color: active ? Colors.paper : Colors.ink }}>
+            <ThemedText type="rowTitle" style={{ color: active ? Colors.ground : Colors.ivory }}>
               {opt.label}
             </ThemedText>
           </Pressable>
@@ -32,8 +40,8 @@ export function SegmentedControl<T extends string>({ options, value, onChange }:
   );
 }
 
-/** Add-checkpoint kind picker — selected chip inverts to ink fill. */
-export function ChipPicker<T extends string>({ options, value, onChange }: OptionPickerProps<T>) {
+/** Add-checkpoint kind picker — selected chip inverts to ivory fill; a chip may be disabled ("coming soon"). */
+export function ChipPicker<T extends string>({ options, value, onChange }: ChipPickerProps<T>) {
   return (
     <View style={styles.chipRow}>
       {options.map((opt) => {
@@ -41,9 +49,11 @@ export function ChipPicker<T extends string>({ options, value, onChange }: Optio
         return (
           <Pressable
             key={opt.value}
-            onPress={() => onChange(opt.value)}
-            style={[styles.chip, { borderColor: active ? Colors.ink : Colors.rule }, active && styles.chipActive]}>
-            <ThemedText type="rowTitle" style={{ color: active ? Colors.paper : Colors.ink }}>
+            onPress={() => !opt.disabled && onChange(opt.value)}
+            disabled={opt.disabled}
+            accessibilityState={{ disabled: opt.disabled, selected: active }}
+            style={[styles.chip, { borderColor: active ? Colors.ivory : Colors.ruleStrong }, active && styles.chipActive]}>
+            <ThemedText type="rowTitle" style={{ color: active ? Colors.ground : opt.disabled ? Colors.faint : Colors.ivory }}>
               {opt.label}
             </ThemedText>
           </Pressable>
@@ -58,7 +68,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     borderRadius: Radius,
     borderWidth: 1,
-    borderColor: Colors.rule,
+    borderColor: Colors.ruleStrong,
     overflow: 'hidden',
   },
   segment: {
@@ -68,7 +78,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   segmentActive: {
-    backgroundColor: Colors.ink,
+    backgroundColor: Colors.ivory,
   },
   chipRow: {
     flexDirection: 'row',
@@ -84,6 +94,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   chipActive: {
-    backgroundColor: Colors.ink,
+    backgroundColor: Colors.ivory,
   },
 });

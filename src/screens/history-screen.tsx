@@ -56,7 +56,7 @@ export function HistoryScreen({ entries, units, onSelect }: HistoryScreenProps) 
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: Colors.paper,
+    backgroundColor: 'transparent',
   },
   content: {
     padding: Spacing.s24,
@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     borderBottomWidth: 1,
-    borderBottomColor: Colors.ruleFaint,
+    borderBottomColor: Colors.rule,
     paddingVertical: Spacing.s14,
     minHeight: 44,
   },

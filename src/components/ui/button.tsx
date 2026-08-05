@@ -16,9 +16,9 @@ type ButtonProps = {
 /** Disabled CTAs must say what's missing via `label` — never a generic greyed-out state. */
 export function Button({ label, onPress, disabled = false, variant = 'primary' }: ButtonProps) {
   const isPrimary = variant === 'primary';
-  const backgroundColor = isPrimary ? (disabled ? Colors.disabledFill : Colors.ink) : 'transparent';
+  const backgroundColor = isPrimary ? (disabled ? Colors.disabledFill : Colors.ivory) : 'transparent';
   const borderColor = isPrimary ? backgroundColor : disabled ? Colors.faint : Colors.terracotta;
-  const textColor = isPrimary ? (disabled ? Colors.faint : Colors.paper) : disabled ? Colors.faint : Colors.ink;
+  const textColor = isPrimary ? (disabled ? Colors.faint : Colors.ground) : disabled ? Colors.faint : Colors.terracotta;
 
   return (
     <Pressable

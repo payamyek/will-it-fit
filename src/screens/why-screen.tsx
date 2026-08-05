@@ -3,7 +3,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { STATUS_COLOR } from '@/components/ui/status-pill';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import { MeasurementText } from '@/components/ui/measurement-text';
 import { ThemedText } from '@/components/themed-text';
 import { Colors, Spacing } from '@/constants/theme';
@@ -32,8 +31,8 @@ export function WhyScreen({ item, checkpoints, units, onBack, onSave, saved }: W
   const fmt = (v: number) => formatMeasurement(v, units);
 
   const rows = [
-    { label: 'Opening', value: fmt(readout.opening), color: Colors.ink },
-    { label: 'Item needs', value: fmt(readout.itemNeeds), color: Colors.ink },
+    { label: 'Opening', value: fmt(readout.opening), color: Colors.ivory },
+    { label: 'Item needs', value: fmt(readout.itemNeeds), color: Colors.ivory },
     { label: blocker.clearance < 0 ? 'Short by' : 'Clearance', value: fmt(readout.shortByOrClearance), color: statusColor },
     { label: 'Verdict at this point', value: blocker.status === 'WONT_FIT' ? "WON'T FIT" : blocker.status, color: statusColor },
   ];
@@ -43,7 +42,7 @@ export function WhyScreen({ item, checkpoints, units, onBack, onSave, saved }: W
       <ScrollView contentContainerStyle={styles.content}>
         <Pressable onPress={onBack} hitSlop={8} style={styles.backLink}>
           <ThemedText type="body" themeColor="terracotta">
-            ← Back to verdict
+            ← Verdict
           </ThemedText>
         </Pressable>
 
@@ -52,10 +51,10 @@ export function WhyScreen({ item, checkpoints, units, onBack, onSave, saved }: W
         </MeasurementText>
         <ThemedText type="sectionHeading">{blockerName}</ThemedText>
 
-        <Card variant="panelAlt" style={styles.readoutCard}>
+        <View style={styles.readout}>
           {rows.map((row) => (
             <View key={row.label} style={styles.readoutRow}>
-              <ThemedText type="caption" themeColor="muted">
+              <ThemedText type="body" themeColor="muted">
                 {row.label}
               </ThemedText>
               <MeasurementText size="large" style={{ color: row.color }}>
@@ -63,23 +62,30 @@ export function WhyScreen({ item, checkpoints, units, onBack, onSave, saved }: W
               </MeasurementText>
             </View>
           ))}
-        </Card>
+        </View>
 
         <ThemedText type="caption" themeColor="faint">
           {toleranceNote(blocker)}
         </ThemedText>
 
+        <MeasurementText size="eyebrow" themeColor="faint">
+          WHAT YOU CAN DO
+        </MeasurementText>
+
         <View style={styles.workarounds}>
           {workaroundsFor(blockerName, blocker, item, units).map((w) => (
             <View key={w.n} style={styles.workaroundRow}>
-              <MeasurementText size="large" themeColor="terracotta">
+              <MeasurementText size="eyebrow" themeColor="terracotta">
                 {w.n}
               </MeasurementText>
               <View style={styles.workaroundText}>
                 <ThemedText type="rowTitle">{w.title}</ThemedText>
-                <ThemedText type="body" themeColor="ink2">
+                <ThemedText type="body" themeColor="muted">
                   {w.body}
                 </ThemedText>
+                <MeasurementText size="eyebrow" themeColor={w.gainColor}>
+                  {w.gain}
+                </MeasurementText>
               </View>
             </View>
           ))}
@@ -98,7 +104,7 @@ export function WhyScreen({ item, checkpoints, units, onBack, onSave, saved }: W
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: Colors.paper,
+    backgroundColor: 'transparent',
   },
   content: {
     padding: Spacing.s24,
@@ -110,16 +116,20 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignSelf: 'flex-start',
   },
-  readoutCard: {
-    gap: Spacing.s12,
+  readout: {
+    borderTopWidth: 1,
+    borderTopColor: Colors.ruleStrong,
   },
   readoutRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    paddingVertical: Spacing.s12,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.rule,
   },
   workarounds: {
-    gap: Spacing.s16,
+    gap: Spacing.s18,
   },
   workaroundRow: {
     flexDirection: 'row',
@@ -127,7 +137,7 @@ const styles = StyleSheet.create({
   },
   workaroundText: {
     flex: 1,
-    gap: Spacing.s4,
+    gap: Spacing.s6,
   },
   disclaimer: {
     marginTop: Spacing.s8,

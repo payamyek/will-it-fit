@@ -18,3 +18,15 @@ export function checkpointSpec(cp: Checkpoint, units: Units): string {
 export function formatUpdatedDate(iso: string): string {
   return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
+
+/**
+ * The corridor-comparable width used to draw a checkpoint to scale on the
+ * verdict screen's route ribbon (TOKENS.md: 2.0 px/in). Distinct from
+ * `blockerReadout`'s "opening" value — for an elevator the ribbon draws the
+ * door width people actually carry the item through, not the ceiling height.
+ */
+export function openingWidth(cp: Checkpoint): number {
+  if (cp.kind === 'door') return cp.w;
+  if (cp.kind === 'car') return cp.doorW;
+  return Math.min(cp.w1, cp.w2);
+}

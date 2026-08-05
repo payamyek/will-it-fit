@@ -22,7 +22,7 @@ export function NumericField({ label, value, unit, focused, onPress }: NumericFi
         {label}
       </ThemedText>
       <View style={styles.valueRow}>
-        <MeasurementText size="large" themeColor={hasValue ? 'ink' : 'placeholder'}>
+        <MeasurementText size="large" themeColor={hasValue ? 'ivory' : 'faint'}>
           {hasValue ? value : '—'}
         </MeasurementText>
         {hasValue && unit ? (
@@ -40,6 +40,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.rule,
     borderRadius: Radius,
+    backgroundColor: Colors.surface,
     padding: Spacing.s12,
     minHeight: 44,
     justifyContent: 'center',
