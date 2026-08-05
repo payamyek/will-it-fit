@@ -1,10 +1,16 @@
 import { Platform, StyleSheet, Text, type TextProps } from 'react-native';
 
-import { Fonts, ThemeColor } from '@/constants/theme';
+import { Fonts, ThemeColor, Typography } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
+type LegacyType = 'default' | 'title' | 'small' | 'smallBold' | 'subtitle' | 'link' | 'linkPrimary' | 'code';
+type V1Type = keyof typeof Typography;
+
 export type ThemedTextProps = TextProps & {
-  type?: 'default' | 'title' | 'small' | 'smallBold' | 'subtitle' | 'link' | 'linkPrimary' | 'code';
+  // LegacyType values are consumed only by the default Expo boilerplate
+  // (index/explore screens, hint-row, web-badge, collapsible), which the
+  // app-shell rebuild replaces. Remove alongside that work.
+  type?: LegacyType | V1Type;
   themeColor?: ThemeColor;
 };
 
@@ -15,14 +21,15 @@ export function ThemedText({ style, type = 'default', themeColor, ...rest }: The
     <Text
       style={[
         { color: theme[themeColor ?? 'text'] },
-        type === 'default' && styles.default,
-        type === 'title' && styles.title,
-        type === 'small' && styles.small,
-        type === 'smallBold' && styles.smallBold,
-        type === 'subtitle' && styles.subtitle,
-        type === 'link' && styles.link,
-        type === 'linkPrimary' && styles.linkPrimary,
-        type === 'code' && styles.code,
+        type === 'default' && legacyStyles.default,
+        type === 'title' && legacyStyles.title,
+        type === 'small' && legacyStyles.small,
+        type === 'smallBold' && legacyStyles.smallBold,
+        type === 'subtitle' && legacyStyles.subtitle,
+        type === 'link' && legacyStyles.link,
+        type === 'linkPrimary' && legacyStyles.linkPrimary,
+        type === 'code' && legacyStyles.code,
+        type in Typography && Typography[type as V1Type],
         style,
       ]}
       {...rest}
@@ -30,7 +37,7 @@ export function ThemedText({ style, type = 'default', themeColor, ...rest }: The
   );
 }
 
-const styles = StyleSheet.create({
+const legacyStyles = StyleSheet.create({
   small: {
     fontSize: 14,
     lineHeight: 20,

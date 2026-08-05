@@ -109,6 +109,7 @@ export const Typography = {
   },
   largeMeasurement: { fontFamily: FontFamily.mono700, fontSize: 22 },
   inlineMeasurement: { fontFamily: FontFamily.mono400, fontSize: 12, lineHeight: 17 },
+  buttonLabel: { fontFamily: FontFamily.grotesk500, fontSize: 16 },
   statusPill: {
     fontFamily: FontFamily.mono700,
     fontSize: 9.5,
