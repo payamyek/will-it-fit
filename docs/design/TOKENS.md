@@ -1,7 +1,9 @@
-# Design Tokens — V2 "Aperture" (dark)
+# Design Tokens — "Aperture" (dark)
 
-**This is the shipping direction.** Put these in `src/constants/theme.ts` as the
-single source of truth. Never hardcode a hex in a component.
+**This is the shipping direction**, as drawn in
+[`prototype/Will It Fit FINAL.dc.html`](./prototype/Will%20It%20Fit%20FINAL.dc.html).
+Put these in `src/constants/theme.ts` as the single source of truth. Never
+hardcode a hex in a component.
 
 Full design detail — screen-by-screen breakdowns, interaction specs, copy notes —
 lives in [`HANDOFF.md`](./HANDOFF.md).
@@ -114,11 +116,11 @@ dependency.
 
 ---
 
-## V1 "Route Ledger" (light) — reference only
+## "Route Ledger" (light) — retired, historical record only
 
-Not the shipping direction, but V1's prototype has the **complete 11-screen flow**
-while V2 only has 5. When a screen exists in V1 but not V2, take V1's structure,
-copy and behaviour, and re-skin it into the Aperture palette above.
+The abandoned light direction. Its prototype has been deleted and
+`Will It Fit FINAL.dc.html` now covers the whole flow in Aperture. **Do not use
+these values.** Kept only so old screenshots and comments can be decoded.
 
 | Token | Value | Use |
 |---|---|---|

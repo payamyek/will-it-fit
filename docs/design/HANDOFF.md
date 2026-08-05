@@ -16,14 +16,15 @@ The V1 scope this handoff covers (per PRD v0.3, Aug 2026):
 
 Explicitly **not** in V1: LiDAR, AR, 3D visualisation, room layout planning.
 
-Two prototypes are included. They are different visual directions for the same product, not two products:
+One prototype is included, and it is the design of record:
 
 | File | Direction | Screens |
 |---|---|---|
-| `Will It Fit V1.dc.html` | **Route Ledger** — light "paper spec sheet". Warm off-white, terracotta signal, technical 4px radii. Full flow. | 11 |
-| `Will It Fit V2.dc.html` | **Aperture** — dark blueprint. Near-black ground, hairline grid, live tilt dial and to-scale drawings. | 5 |
+| `Will It Fit FINAL.dc.html` | **Aperture** — dark blueprint. Near-black ground, hairline grid, live tilt dial and to-scale drawings. Complete flow. | 12 |
 
-`V1.dc.html` is the more complete flow (onboarding, home profile, add checkpoint, item entry, verdict, why, history, settings, paywall). `V2.dc.html` is a smaller, more visually ambitious take whose centrepiece is the **tilt dial** — the interaction worth stealing regardless of which skin wins.
+It covers onboarding, home profile, add checkpoint (door / elevator / corner / stair), item entry (URL + manual tabs), computing, verdict, aperture, why, history, settings and paywall. The centrepiece is the **tilt dial** on the aperture screen.
+
+> **Superseded.** The earlier `Will It Fit V1.dc.html` (Route Ledger, light) and `Will It Fit V2.dc.html` (Aperture, 5 screens) have been removed. Sections below that still describe V1 and V2 side by side predate the FINAL prototype: where they disagree with it, **the FINAL prototype wins**, and the V1 "Route Ledger" light palette is not shipping. These sections have deliberately not been rewritten — the design has not changed, only the reference file.
 
 ## About the Design Files
 
@@ -150,7 +151,7 @@ Evaluate every checkpoint. The route verdict is the **worst** checkpoint; the bl
 
 ### Demo fixture
 
-Both prototypes use this route ("Apartment 4B") and item, tuned so the story lands: comfortable start, two tight spots, one hard stop at the very last opening.
+The prototype uses this route ("Apartment 4B") and item set, tuned so the story lands: comfortable start, two tight spots, one hard stop at the very last opening.
 
 **Route**
 
@@ -411,12 +412,11 @@ If your codebase has a brand system, use its fonts and colours instead of these 
 
 | File | What it is |
 |---|---|
-| `Will It Fit V1.dc.html` | Route Ledger prototype — 11 screens, light palette. Template + logic class in one file. |
-| `Will It Fit V2.dc.html` | Aperture prototype — 5 screens, dark palette, tilt dial. |
+| `Will It Fit FINAL.dc.html` | The prototype — 12 screens, dark Aperture palette, tilt dial. Template + logic class in one file. |
 | `ios-frame.jsx` | iPhone bezel, status bar, home indicator. Presentation scaffolding only — do not port. |
 | `support.js` | Design Component runtime. Do not port. |
 
-To open a prototype, serve the folder and load either `.dc.html` in a browser. Both are self-contained apart from the two files above and the Google Fonts link.
+To open the prototype, serve the folder and load `Will It Fit FINAL.dc.html` in a browser. It is self-contained apart from the two files above and the Google Fonts link.
 
 ## Next steps, per the PRD
 

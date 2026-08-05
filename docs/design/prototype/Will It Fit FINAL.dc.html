@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+
+
+<x-dc>
+<helmet data-dc-atomics=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"><style>body{margin:0;background:#050505;font-family:'Space Grotesk',system-ui,sans-serif}a{color:#E0714C}a:hover{color:#f18f70}</style></helmet>
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;gap:56px;padding:48px;background:radial-gradient(120% 90% at 50% 0%,#1a1613 0%,#050505 62%)">
+<div style="max-width:290px;color:#8A8177">
+<div style="font:700 10px/1 'Space Mono',monospace;letter-spacing:.24em;color:#E0714C">WILL IT FIT — FINAL</div>
+<div style="height:16px"></div>
+<div style="font:500 30px/1.1 'Space Grotesk';letter-spacing:-.025em;color:#F2EDE4;text-wrap:pretty">The whole flow, one surface</div>
+<div style="height:14px"></div>
+<div style="font:400 14px/1.55 'Space Grotesk';text-wrap:pretty">Every screen from onboarding to paywall, drawn in the blueprint treatment. The geometry is live: change the item, sweep the tilt dial, flip units, and every verdict recalculates.</div>
+<div style="height:24px"></div>
+<div style="display:grid;gap:11px;border-top:1px solid rgba(242,237,228,.12);padding-top:18px">
+<div style="display:flex;gap:12px"><div style="font:700 10px/1.6 'Space Mono',monospace;color:#E0714C;min-width:26px">01</div><div style="font:400 12.5px/1.5 'Space Grotesk'">Onboarding, home profile, checkpoint editor, item entry.</div></div>
+<div style="display:flex;gap:12px"><div style="font:700 10px/1.6 'Space Mono',monospace;color:#E0714C;min-width:26px">02</div><div style="font:400 12.5px/1.5 'Space Grotesk'">Verdict drawn to scale — tap a checkpoint for its aperture and dial.</div></div>
+<div style="display:flex;gap:12px"><div style="font:700 10px/1.6 'Space Mono',monospace;color:#E0714C;min-width:26px">03</div><div style="font:400 12.5px/1.5 'Space Grotesk'">Workarounds, history, settings, paywall.</div></div>
+</div>
+</div>
+
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="402px,874px">
+<div style="height:100%;display:flex;flex-direction:column;background:#0C0B0A;color:#F2EDE4;font-family:'Space Grotesk',system-ui;background-image:linear-gradient(rgba(242,237,228,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(242,237,228,.035) 1px,transparent 1px);background-size:26px 26px">
+<div style="flex:1;overflow:auto;padding-top:54px">
+
+<sc-if value="{{ isOnboard }}" hint-placeholder-val="{{ true }}">
+<div style="min-height:660px;display:flex;flex-direction:column;padding:26px 26px 0;background:radial-gradient(90% 55% at 50% 6%,rgba(224,113,76,.20) 0%,transparent 70%)">
+<div style="display:flex;justify-content:space-between;align-items:baseline">
+<div style="font:700 10px/1 'Space Mono',monospace;letter-spacing:.26em;color:#F2EDE4">WILL IT FIT</div>
+<div sc-camel-on-click="{{ skipOnb }}" style="font:400 12px/1 'Space Grotesk';color:#5C554E;cursor:pointer">Skip</div>
+</div>
+<div style="height:46px"></div>
+<div style="position:relative;height:180px;display:flex;align-items:center;justify-content:center">
+<div style="position:absolute;width:150px;height:176px;border:1px solid rgba(242,237,228,.22)"></div>
+<div style="position:absolute;width:150px;height:176px;border-left:2px solid #E0714C;border-right:2px solid #E0714C"></div>
+<div style="position:absolute;width:186px;height:124px;background:rgba(242,237,228,.09);border:1px solid rgba(242,237,228,.35);transform:rotate(-24deg)"></div>
+</div>
+<div style="height:34px"></div>
+<div style="font:500 34px/1.06 'Space Grotesk';letter-spacing:-.03em;text-wrap:pretty">{{ onbTitle }}</div>
+<div style="height:16px"></div>
+<div style="font:400 15px/1.55 'Space Grotesk';color:#8A8177;text-wrap:pretty">{{ onbBody }}</div>
+<div style="height:24px"></div>
+<div style="border-top:1px solid rgba(242,237,228,.12);padding-top:16px;display:grid;gap:11px">
+<sc-for list="{{ onbFacts }}" as="fact" hint-placeholder-count="2">
+<div style="display:flex;gap:14px;align-items:baseline">
+<div style="font:700 11px/1.5 'Space Mono',monospace;color:#E0714C;min-width:34px">{{ fact.k }}</div>
+<div style="font:400 12.5px/1.5 'Space Grotesk';color:#8A8177;text-wrap:pretty">{{ fact.v }}</div>
+</div>
+</sc-for>
+</div>
+<div style="flex:1;min-height:24px"></div>
+<div style="display:flex;align-items:center;gap:8px;padding-bottom:16px">
+<sc-for list="{{ onbDots }}" as="dot" hint-placeholder-count="3">
+<div style="height:2px;width:24px;background:{{ dot.bg }}"></div>
+</sc-for>
+</div>
+<div sc-camel-on-click="{{ onbNext }}" style="background:#F2EDE4;color:#0C0B0A;padding:18px;text-align:center;font:500 16px/1 'Space Grotesk';cursor:pointer">{{ onbCta }}</div>
+<div style="height:14px"></div>
+<div style="text-align:center;font:400 11px/1.5 'Space Grotesk';color:#5C554E;padding-bottom:34px">Guidance, not a guarantee.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isHome }}">
+<div style="padding:16px 24px 0">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div style="font:700 10px/1 'Space Mono',monospace;letter-spacing:.2em;color:#E0714C">HOME PROFILE</div>
+<div sc-camel-on-click="{{ toggleUnits }}" style="border:1px solid rgba(242,237,228,.22);padding:6px 10px;font:700 9.5px/1 'Space Mono',monospace;letter-spacing:.12em;color:#8A8177;cursor:pointer">{{ unitBadge }}</div>
+</div>
+<div style="height:18px"></div>
+<div style="font:500 27px/1.1 'Space Grotesk';letter-spacing:-.025em">Apartment 4B</div>
+<div style="height:7px"></div>
+<div style="font:400 12.5px/1.5 'Space Mono',monospace;color:#8A8177">5 checkpoints saved · measured 28 Jul</div>
+<div style="height:24px"></div>
+<div style="font:700 9.5px/1 'Space Mono',monospace;letter-spacing:.16em;color:#5C554E">THE ROUTE, FRONT DOOR TO DESTINATION</div>
+<div style="height:16px"></div>
+</div>
+<div style="padding:0 24px">
+<sc-for list="{{ routeList }}" as="cp" hint-placeholder-count="5">
+<div sc-camel-on-click="{{ cp.tap }}" style="display:flex;gap:16px;cursor:pointer">
+<div style="width:20px;flex:none;display:flex;flex-direction:column;align-items:center;padding-top:6px">
+<div style="width:7px;height:7px;border:1px solid rgba(242,237,228,.55)"></div>
+<div style="flex:1;width:1px;background:rgba(242,237,228,.14);min-height:26px"></div>
+</div>
+<div style="flex:1;padding-bottom:16px;border-bottom:1px solid rgba(242,237,228,.08);margin-bottom:16px">
+<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline">
+<div style="font:500 15px/1.25 'Space Grotesk'">{{ cp.name }}</div>
+<div style="font:700 9px/1.4 'Space Mono',monospace;letter-spacing:.12em;color:#5C554E;flex:none">{{ cp.kindLabel }}</div>
+</div>
+<div style="height:6px"></div>
+<div style="font:400 12px/1.4 'Space Mono',monospace;color:#8A8177">{{ cp.spec }}</div>
+<div style="height:5px"></div>
+<div style="font:400 12px/1.45 'Space Grotesk';color:#5C554E">{{ cp.note }}</div>
+</div>
+</div>
+</sc-for>
+<div sc-camel-on-click="{{ toAddCp }}" style="display:flex;gap:16px;align-items:center;cursor:pointer;padding-bottom:24px">
+<div style="width:20px;flex:none;display:flex;justify-content:center"><div style="width:7px;height:7px;border:1px dashed #8A8177"></div></div>
+<div style="font:500 14px/1 'Space Grotesk';color:#E0714C">Add a checkpoint</div>
+</div>
+</div>
+<div style="padding:0 24px 30px">
+<div sc-camel-on-click="{{ toItem }}" style="background:#E0714C;color:#0C0B0A;padding:18px;text-align:center;font:500 16px/1 'Space Grotesk';cursor:pointer">Check something against this route</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isAddCp }}">
+<div style="padding:16px 24px 0">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div sc-camel-on-click="{{ goHome }}" style="font:400 13px/1 'Space Grotesk';color:#E0714C;cursor:pointer">← Home</div>
+<div sc-camel-on-click="{{ toggleUnits }}" style="border:1px solid rgba(242,237,228,.22);padding:6px 10px;font:700 9.5px/1 'Space Mono',monospace;letter-spacing:.12em;color:#8A8177;cursor:pointer">{{ unitBadge }}</div>
+</div>
+<div style="height:22px"></div>
+<div style="font:500 26px/1.1 'Space Grotesk';letter-spacing:-.025em">New checkpoint</div>
+<div style="height:22px"></div>
+<div style="font:700 9.5px/1 'Space Mono',monospace;letter-spacing:.16em;color:#5C554E">WHAT IS IT</div>
+<div style="height:12px"></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ cpKinds }}" as="k" hint-placeholder-count="4">
+<div sc-camel-on-click="{{ k.tap }}" style="border:1px solid {{ k.border }};background:{{ k.bg }};color:{{ k.fg }};padding:11px 14px;font:500 13px/1 'Space Grotesk';cursor:pointer">{{ k.label }}</div>
+</sc-for>
+</div>
+<div style="height:22px"></div>
+<div style="font:700 9.5px/1 'Space Mono',monospace;letter-spacing:.16em;color:#5C554E">{{ cpFieldsLabel }}</div>
+<div style="height:12px"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<sc-for list="{{ cpFields }}" as="f" hint-placeholder-count="2">
+<div sc-camel-on-click="{{ f.tap }}" style="border:1px solid {{ f.border }};background:rgba(242,237,228,.03);padding:12px 14px;cursor:pointer">
+<div style="font:400 11px/1 'Space Grotesk';color:#8A8177">{{ f.label }}</div>
+<div style="height:8px"></div>
+<div style="font:700 20px/1 'Space Mono',monospace;color:{{ f.valColor }}">{{ f.display }}</div>
+</div>
+</sc-for>
+</div>
+<div style="height:20px"></div>
+</div>
+<div style="padding:0 24px">
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+<sc-for list="{{ keys }}" as="key" hint-placeholder-count="12">
+<div sc-camel-on-click="{{ key.tap }}" style="border:1px solid rgba(242,237,228,.12);padding:15px 0;text-align:center;font:700 20px/1 'Space Mono',monospace;color:#F2EDE4;cursor:pointer">{{ key.label }}</div>
+</sc-for>
+</div>
+<div style="height:16px"></div>
+<div sc-camel-on-click="{{ saveCp }}" style="background:{{ saveCpBg }};color:{{ saveCpFg }};padding:18px;text-align:center;font:500 16px/1 'Space Grotesk';cursor:pointer">{{ saveCpLabel }}</div>
+<div style="height:30px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isItem }}">
+<div style="padding:16px 24px 0">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div sc-camel-on-click="{{ goHome }}" style="font:400 13px/1 'Space Grotesk';color:#E0714C;cursor:pointer">← Home</div>
+<div sc-camel-on-click="{{ toggleUnits }}" style="border:1px solid rgba(242,237,228,.22);padding:6px 10px;font:700 9.5px/1 'Space Mono',monospace;letter-spacing:.12em;color:#8A8177;cursor:pointer">{{ unitBadge }}</div>
+</div>
+<div style="height:22px"></div>
+<div style="font:500 26px/1.1 'Space Grotesk';letter-spacing:-.025em">What are you buying?</div>
+<div style="height:22px"></div>
+<div style="display:flex;border-bottom:1px solid rgba(242,237,228,.12)">
+<div sc-camel-on-click="{{ tabUrl }}" style="padding:0 2px 11px;margin-right:24px;font:500 14px/1 'Space Grotesk';color:{{ tabUrlFg }};border-bottom:2px solid {{ tabUrlBorder }};cursor:pointer">Paste a link</div>
+<div sc-camel-on-click="{{ tabManual }}" style="padding:0 2px 11px;font:500 14px/1 'Space Grotesk';color:{{ tabManFg }};border-bottom:2px solid {{ tabManBorder }};cursor:pointer">Enter dimensions</div>
+</div>
+<div style="height:20px"></div>
+</div>
+
+<sc-if value="{{ isTabUrl }}">
+<div style="padding:0 24px">
+<div style="border:1px solid rgba(242,237,228,.18);padding:13px 14px;display:flex;align-items:center;gap:10px">
+<div style="flex:1;font:400 12.5px/1.4 'Space Mono',monospace;color:{{ urlColor }};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ urlText }}</div>
+<div sc-camel-on-click="{{ doPaste }}" style="font:500 12px/1 'Space Grotesk';color:#E0714C;cursor:pointer;flex:none">{{ pasteLabel }}</div>
+</div>
+<sc-if value="{{ showExtract }}" hint-placeholder-val="{{ false }}">
+<div style="height:18px"></div>
+<div style="border:1px solid rgba(242,237,228,.14);background:rgba(242,237,228,.03);padding:16px">
+<div style="font:700 9.5px/1 'Space Mono',monospace;letter-spacing:.14em;color:#E0714C">READ FROM THE PAGE</div>
+<div style="height:12px"></div>
+<div style="font:500 16px/1.2 'Space Grotesk'">{{ pickedName }}</div>
+<div style="height:5px"></div>
+<div style="font:400 12px/1.4 'Space Mono',monospace;color:#8A8177">{{ pickedMeta }}</div>
+<div style="height:14px"></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+<sc-for list="{{ pickedDims }}" as="dim" hint-placeholder-count="3">
+<div>
+<div style="font:400 10.5px/1 'Space Grotesk';color:#5C554E">{{ dim.label }}</div>
+<div style="height:6px"></div>
+<div style="font:700 15px/1 'Space Mono',monospace">{{ dim.value }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<div style="height:24px"></div>
+<div style="font:700 9.5px/1 'Space Mono',monospace;letter-spacing:.16em;color:#5C554E">OR PICK ONE YOU SAVED</div>
+<div style="height:12px"></div>
+<sc-for list="{{ itemChoices }}" as="it" hint-placeholder-count="3">
+<div sc-camel-on-click="{{ it.tap }}" style="display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid {{ it.border }};background:{{ it.bg }};padding:13px 14px;margin-bottom:8px;cursor:pointer">
+<div>
+<div style="font:500 14px/1.2 'Space Grotesk'">{{ it.name }}</div>
+<div style="height:5px"></div>
+<div style="font:400 11.5px/1 'Space Mono',monospace;color:#8A8177">{{ it.dims }}</div>
+</div>
+<div style="font:700 9px/1 'Space Mono',monospace;letter-spacing:.1em;color:#5C554E;flex:none">{{ it.retailer }}</div>
+</div>
+</sc-for>
+<div style="height:14px"></div>
+<div sc-camel-on-click="{{ runCheck }}" style="background:{{ runBg }};color:{{ runFg }};padding:18px;text-align:center;font:500 16px/1 'Space Grotesk';cursor:pointer">Walk my route</div>
+<div style="height:30px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isTabManual }}">
+<div style="padding:0 24px">
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+<sc-for list="{{ manFields }}" as="f" hint-placeholder-count="3">
+<div sc-camel-on-click="{{ f.tap }}" style="border:1px solid {{ f.border }};background:rgba(242,237,228,.03);padding:12px;cursor:pointer">
+<div style="font:400 11px/1 'Space Grotesk';color:#8A8177">{{ f.label }}</div>
+<div style="height:8px"></div>
+<div style="font:700 19px/1 'Space Mono',monospace;color:{{ f.valColor }}">{{ f.display }}</div>
+</div>
+</sc-for>
+</div>
+<div style="height:14px"></div>
+<div style="font:400 12px/1.5 'Space Grotesk';color:#5C554E;text-wrap:pretty">Depth is the number that usually decides it, not width. Measure the deepest point — arm back to arm front, cushions on.</div>
+<div style="height:18px"></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+<sc-for list="{{ keys }}" as="key" hint-placeholder-count="12">
+<div sc-camel-on-click="{{ key.tap }}" style="border:1px solid rgba(242,237,228,.12);padding:15px 0;text-align:center;font:700 20px/1 'Space Mono',monospace;color:#F2EDE4;cursor:pointer">{{ key.label }}</div>
+</sc-for>
+</div>
+<div style="height:16px"></div>
+<div sc-camel-on-click="{{ runManual }}" style="background:{{ runManBg }};color:{{ runManFg }};padding:18px;text-align:center;font:500 16px/1 'Space Grotesk';cursor:pointer">Walk my route</div>
+<div style="height:30px"></div>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ isComputing }}">
+<div style="min-height:660px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 26px;background:radial-gradient(70% 40% at 50% 40%,rgba(224,113,76,.14) 0%,transparent 70%)">
+<div style="position:relative;width:150px;height:150px;display:flex;align-items:center;justify-content:center">
+<div style="position:absolute;width:120px;height:150px;border-left:2px solid rgba(242,237,228,.3);border-right:2px solid rgba(242,237,228,.3)"></div>
+<div style="position:absolute;width:150px;height:96px;border:1px solid #E0714C;background:rgba(224,113,76,.10);transform:rotate(-38deg)"></div>
+</div>
+<div style="height:34px"></div>
+<div style="font:500 22px/1.2 'Space Grotesk';letter-spacing:-.02em">{{ computeLine }}</div>
+<div style="height:30px"></div>
+<div style="width:100%;max-width:230px;display:grid;gap:10px">
+<sc-for list="{{ computeSteps }}" as="s" hint-placeholder-count="5">
+<div style="display:flex;justify-content:space-between;font:700 11px/1.4 'Space Mono',monospace;letter-spacing:.1em;color:{{ s.color }}">
+<div>{{ s.name }}</div><div>{{ s.mark }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isVerdict }}">
+<div style="padding:16px 24px 0">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div style="font:700 10px/1 'Space Mono',monospace;letter-spacing:.2em;color:#E0714C">APARTMENT 4B</div>
+<div sc-camel-on-click="{{ toggleUnits }}" style="border:1px solid rgba(242,237,228,.22);padding:6px 10px;font:700 9.5px/1 'Space Mono',monospace;letter-spacing:.12em;color:#8A8177;cursor:pointer">{{ unitBadge }}</div>
+</div>
+<div style="height:18px"></div>
+<div style="font:500 27px/1.1 'Space Grotesk';letter-spacing:-.025em">{{ itemName }}</div>
+<div style="height:7px"></div>
+<div style="font:400 12.5px/1.5 'Space Mono',monospace;color:#8A8177">{{ itemDims }}</div>
+<div style="height:22px"></div>
+<div style="display:flex;align-items:baseline;gap:10px;border-top:1px solid rgba(242,237,228,.12);padding-top:16px">
+<div style="font:700 34px/1 'Space Grotesk';letter-spacing:-.03em;color:{{ verdictColor }}">{{ verdictWord }}</div>
+<div style="font:700 15px/1 'Space Mono',monospace;color:{{ verdictColor }}">{{ verdictDelta }}</div>
+</div>
+<div style="height:8px"></div>
+<div style="font:400 13.5px/1.5 'Space Grotesk';color:#8A8177;text-wrap:pretty">{{ verdictSub }}</div>
+<div style="height:10px"></div>
+<div style="font:400 11px/1.4 'Space Mono',monospace;color:#5C554E">{{ confidenceLine }}</div>
+<div style="height:24px"></div>
+<div style="font:700 9.5px/1 'Space Mono',monospace;letter-spacing:.16em;color:#5C554E">DRAWN TO SCALE · TAP A CHECKPOINT</div>
+<div style="height:16px"></div>
+</div>
+<div style="padding:0 24px">
+<sc-for list="{{ ribbon }}" as="seg" hint-placeholder-count="5">
+<div sc-camel-on-click="{{ seg.tap }}" style="display:flex;gap:18px;align-items:stretch;cursor:pointer">
+<div style="width:100px;flex:none;position:relative;display:flex;justify-content:center;min-height:78px">
+<div style="width:{{ seg.px }}px;box-sizing:border-box;border-left:2px solid {{ seg.rail }};border-right:2px solid {{ seg.rail }};background:{{ seg.fill }}"></div>
+</div>
+<div style="flex:1;padding:14px 0;border-bottom:1px solid rgba(242,237,228,.08);display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+<div>
+<div style="font:500 14px/1.25 'Space Grotesk';color:#F2EDE4">{{ seg.name }}</div>
+<div style="height:6px"></div>
+<div style="font:400 11.5px/1.4 'Space Mono',monospace;color:#8A8177">{{ seg.spec }}</div>
+</div>
+<div style="text-align:right;flex:none">
+<div style="font:700 15px/1 'Space Mono',monospace;color:{{ seg.rail }}">{{ seg.delta }}</div>
+<div style="height:6px"></div>
+<div style="font:700 9px/1 'Space Mono',monospace;letter-spacing:.1em;color:#5C554E">{{ seg.status }}</div>
+</div>
+</div>
+</div>
+</sc-for>
+<div style="height:6px"></div>
+<div style="font:400 11px/1.5 'Space Grotesk';color:#5C554E">Left column is the route drawn to scale, narrowest last.</div>
+</div>
+<div style="padding:14px 24px 30px">
+<div sc-camel-on-click="{{ toWhy }}" style="background:#E0714C;color:#0C0B0A;padding:18px;text-align:center;font:500 16px/1 'Space Grotesk';cursor:pointer">{{ whyCta }}</div>
+<div style="height:12px"></div>
+<div sc-camel-on-click="{{ toPaywall }}" style="border:1px solid rgba(242,237,228,.18);padding:15px;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer">
+<div style="font:400 12.5px/1.4 'Space Grotesk';color:#8A8177">Your free check is used. Keep this profile and check anything.</div>
+<div style="font:700 12px/1 'Space Mono',monospace;color:#E0714C;flex:none">$4.99</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isAperture }}">
+<div style="padding:16px 24px 0">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div sc-camel-on-click="{{ toVerdict }}" style="font:400 13px/1 'Space Grotesk';color:#E0714C;cursor:pointer">← Verdict</div>
+<div sc-camel-on-click="{{ toggleUnits }}" style="border:1px solid rgba(242,237,228,.22);padding:6px 10px;font:700 9.5px/1 'Space Mono',monospace;letter-spacing:.12em;color:#8A8177;cursor:pointer">{{ unitBadge }}</div>
+</div>
+<div style="height:20px"></div>
+<div style="font:700 9.5px/1 'Space Mono',monospace;letter-spacing:.18em;color:#5C554E">{{ cpIndexLabel }}</div>
+<div style="height:9px"></div>
+<div style="font:500 25px/1.1 'Space Grotesk';letter-spacing:-.02em">{{ cpName }}</div>
+<div style="height:6px"></div>
+<div style="font:400 12.5px/1.5 'Space Mono',monospace;color:#8A8177">{{ cpSpec }}</div>
+</div>
+
+<sc-if value="{{ isDoorCp }}">
+<div style="height:14px"></div>
+<div style="position:relative;height:250px;margin:0 24px;overflow:hidden">
+<div style="position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(242,237,228,.10)"></div>
+<div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(242,237,228,.10)"></div>
+<div style="position:absolute;left:50%;top:50%;width:{{ itemW }}px;height:{{ itemH }}px;margin-left:{{ itemOffX }}px;margin-top:{{ itemOffY }}px;background:rgba(242,237,228,.10);border:1px solid rgba(242,237,228,.45);transform:rotate({{ angleDeg }}deg);transition:transform .28s cubic-bezier(.32,.72,0,1)"></div>
+<div style="position:absolute;left:50%;top:0;bottom:26px;box-sizing:border-box;width:{{ openPx }}px;margin-left:{{ openOffX }}px;border-left:3px solid {{ jambColor }};border-right:3px solid {{ jambColor }};transition:width .3s ease,margin-left .3s ease"></div>
+<div style="position:absolute;left:50%;top:50%;width:{{ needPx }}px;height:2px;margin-left:{{ needOffX }}px;background:{{ jambColor }};opacity:.85"></div>
+<div style="position:absolute;left:0;right:0;bottom:6px;text-align:center;font:700 9px/1 'Space Mono',monospace;letter-spacing:.14em;color:#5C554E">{{ diagramCaption }}</div>
+</div>
+<div style="padding:14px 24px 0">
+<div style="display:flex;justify-content:space-between;align-items:flex-end">
+<div>
+<div style="font:700 9.5px/1 'Space Mono',monospace;letter-spacing:.14em;color:#5C554E">TILT</div>
+<div style="height:8px"></div>
+<div style="font:700 44px/1 'Space Mono',monospace;letter-spacing:-.03em">{{ angleDeg }}°</div>
+</div>
+<div style="text-align:right">
+<div style="font:700 9.5px/1 'Space Mono',monospace;letter-spacing:.14em;color:#5C554E">PRESENTS</div>
+<div style="height:8px"></div>
+<div style="font:700 26px/1 'Space Mono',monospace;color:{{ jambColor }}">{{ needText }}</div>
+<div style="height:5px"></div>
+<div style="font:400 11px/1 'Space Mono',monospace;color:#8A8177">into {{ openText }}</div>
+</div>
+</div>
+<div style="height:20px"></div>
+<div sc-camel-on-pointer-down="{{ dialDown }}" sc-camel-on-pointer-move="{{ dialMove }}" sc-camel-on-pointer-up="{{ dialUp }}" style="position:relative;height:46px;cursor:ew-resize;touch-action:none">
+<div style="position:absolute;left:0;right:0;top:22px;height:2px;background:rgba(242,237,228,.14)"></div>
+<div style="position:absolute;left:0;top:22px;height:2px;width:{{ anglePct }}%;background:#E0714C"></div>
+<div style="position:absolute;top:8px;left:{{ anglePct }}%;width:4px;height:30px;margin-left:-2px;background:#F2EDE4"></div>
+<div style="position:absolute;left:0;top:0;font:700 9px/1 'Space Mono',monospace;color:#5C554E">0° FLAT</div>
+<div style="position:absolute;right:0;top:0;font:700 9px/1 'Space Mono',monospace;color:#5C554E">90° ON END</div>
+<div style="position:absolute;left:0;right:0;bottom:0;text-align:center;font:700 9px/1 'Space Mono',monospace;color:#5C554E">{{ bestHint }}</div>
+</div>
+<div style="height:16px"></div>
+<div style="display:flex;gap:8px">
+<sc-for list="{{ anglePresets }}" as="p" hint-placeholder-count="3">
+<div sc-camel-on-click="{{ p.tap }}" style="flex:1;border:1px solid {{ p.border }};background:{{ p.bg }};color:{{ p.fg }};padding:12px 0;text-align:center;font:500 12.5px/1 'Space Grotesk';cursor:pointer">{{ p.label }}</div>
+</sc-for>
+</div>
+<div style="height:20px"></div>
+<div style="border-top:1px solid rgba(242,237,228,.12);padding-top:16px;font:400 13.5px/1.55 'Space Grotesk';color:#8A8177;text-wrap:pretty">{{ apertureNote }}</div>
+<div style="height:26px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCarCp }}">
+<div style="height:18px"></div>
+<div style="position:relative;height:238px;margin:0 24px;overflow:hidden">
+<div style="position:absolute;left:0;right:0;top:0;height:206px;display:flex;align-items:center;justify-content:center">
+<div style="position:absolute;width:{{ carW }}px;height:{{ carD }}px;border:2px solid rgba(242,237,228,.4);background:rgba(242,237,228,.04)"></div>
+<div style="position:absolute;width:{{ carItemLen }}px;height:{{ carItemDep }}px;background:rgba(224,113,76,.14);border:1px solid #E0714C;transform:rotate(-47deg)"></div>
+</div>
+<div style="position:absolute;bottom:2px;left:0;right:0;text-align:center;font:700 9px/1 'Space Mono',monospace;letter-spacing:.14em;color:#5C554E">PLAN VIEW · CAR FLOOR AND ITEM LAID FLAT</div>
+</div>
+<div style="padding:8px 24px 0">
+<div style="display:grid;gap:0;border-top:1px solid rgba(242,237,228,.12)">
+<sc-for list="{{ readout }}" as="r" hint-placeholder-count="4">
+<div style="display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px solid rgba(242,237,228,.08)">
+<div style="font:400 12.5px/1.3 'Space Grotesk';color:#8A8177">{{ r.label }}</div>
+<div style="font:700 15px/1.2 'Space Mono',monospace;color:{{ r.color }}">{{ r.value }}</div>
+</div>
+</sc-for>
+</div>
+<div style="height:16px"></div>
+<div style="font:400 13.5px/1.55 'Space Grotesk';color:#8A8177;text-wrap:pretty">{{ apertureNote }}</div>
+<div style="height:26px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCornerCp }}">
+<div style="height:18px"></div>
+<div style="position:relative;height:238px;margin:0 24px;overflow:hidden">
+<div style="position:absolute;left:0;top:0;width:306px;height:206px">
+<div style="position:absolute;left:0;top:0;width:2px;height:206px;background:rgba(242,237,228,.42)"></div>
+<div style="position:absolute;left:0;bottom:0;width:306px;height:2px;background:rgba(242,237,228,.42)"></div>
+<div style="position:absolute;left:{{ cW1 }}px;top:0;width:2px;height:{{ cInnerVH }}px;background:rgba(242,237,228,.42)"></div>
+<div style="position:absolute;left:{{ cW1 }}px;top:{{ cInnerVH }}px;width:{{ cInnerHW }}px;height:2px;background:rgba(242,237,228,.42)"></div>
+<div style="position:absolute;left:6px;top:8px;font:700 9px/1 'Space Mono',monospace;color:#5C554E">{{ cW1Label }}</div>
+<div style="position:absolute;right:6px;bottom:8px;font:700 9px/1 'Space Mono',monospace;color:#5C554E">{{ cW2Label }}</div>
+<div style="position:absolute;left:{{ cW1 }}px;top:{{ cInnerVH }}px;width:{{ cornerItemLen }}px;height:{{ cornerItemDep }}px;margin-left:{{ cItemOffX }}px;margin-top:{{ cItemOffY }}px;background:rgba(224,113,76,.14);border:1px solid #E0714C;transform:rotate(-45deg)"></div>
+</div>
+<div style="position:absolute;bottom:2px;left:0;right:0;text-align:center;font:700 9px/1 'Space Mono',monospace;letter-spacing:.14em;color:#5C554E">PLAN VIEW · PIVOT THROUGH THE TURN</div>
+</div>
+<div style="padding:8px 24px 0">
+<div style="display:grid;gap:0;border-top:1px solid rgba(242,237,228,.12)">
+<sc-for list="{{ readout }}" as="r" hint-placeholder-count="4">
+<div style="display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px solid rgba(242,237,228,.08)">
+<div style="font:400 12.5px/1.3 'Space Grotesk';color:#8A8177">{{ r.label }}</div>
+<div style="font:700 15px/1.2 'Space Mono',monospace;color:{{ r.color }}">{{ r.value }}</div>
+</div>
+</sc-for>
+</div>
+<div style="height:16px"></div>
+<div style="font:400 13.5px/1.55 'Space Grotesk';color:#8A8177;text-wrap:pretty">{{ apertureNote }}</div>
+<div style="height:26px"></div>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ isWhy }}">
+<div style="padding:16px 24px 0">
+<div sc-camel-on-click="{{ toVerdict }}" style="font:400 13px/1 'Space Grotesk';color:#E0714C;cursor:pointer">← Verdict</div>
+<div style="height:22px"></div>
+<div style="font:700 9.5px/1 'Space Mono',monospace;letter-spacing:.18em;color:{{ verdictColor }}">{{ blockerHeading }}</div>
+<div style="height:12px"></div>
+<div style="font:500 27px/1.08 'Space Grotesk';letter-spacing:-.025em">{{ blockerName }}</div>
+<div style="height:20px"></div>
+<div style="border-top:1px solid rgba(242,237,228,.12)">
+<sc-for list="{{ readout }}" as="r" hint-placeholder-count="4">
+<div style="display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px solid rgba(242,237,228,.08)">
+<div style="font:400 12.5px/1.3 'Space Grotesk';color:#8A8177">{{ r.label }}</div>
+<div style="font:700 15px/1.2 'Space Mono',monospace;color:{{ r.color }}">{{ r.value }}</div>
+</div>
+</sc-for>
+</div>
+<div style="height:26px"></div>
+<div style="font:700 9.5px/1 'Space Mono',monospace;letter-spacing:.16em;color:#5C554E">WHAT YOU CAN DO</div>
+<div style="height:16px"></div>
+<div style="display:grid;gap:18px">
+<sc-for list="{{ fixes }}" as="f" hint-placeholder-count="4">
+<div style="display:flex;gap:14px;align-items:flex-start">
+<div style="font:700 11px/1.5 'Space Mono',monospace;color:#E0714C;flex:none;min-width:22px">{{ f.n }}</div>
+<div>
+<div style="font:500 14.5px/1.3 'Space Grotesk'">{{ f.title }}</div>
+<div style="height:5px"></div>
+<div style="font:400 13px/1.55 'Space Grotesk';color:#8A8177;text-wrap:pretty">{{ f.body }}</div>
+<div style="height:7px"></div>
+<div style="font:700 10px/1 'Space Mono',monospace;letter-spacing:.1em;color:{{ f.gainColor }}">{{ f.gain }}</div>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="height:26px"></div>
+<div style="font:400 11px/1.5 'Space Grotesk';color:#5C554E;text-wrap:pretty">{{ toleranceNote }}</div>
+<div style="height:30px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isHistory }}">
+<div style="padding:16px 24px 0">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div style="font:700 10px/1 'Space Mono',monospace;letter-spacing:.2em;color:#E0714C">HISTORY</div>
+<div sc-camel-on-click="{{ toggleUnits }}" style="border:1px solid rgba(242,237,228,.22);padding:6px 10px;font:700 9.5px/1 'Space Mono',monospace;letter-spacing:.12em;color:#8A8177;cursor:pointer">{{ unitBadge }}</div>
+</div>
+<div style="height:18px"></div>
+<div style="font:500 27px/1.1 'Space Grotesk';letter-spacing:-.025em">Everything you have checked</div>
+<div style="height:24px"></div>
+<sc-for list="{{ historyRows }}" as="h" hint-placeholder-count="4">
+<div sc-camel-on-click="{{ h.tap }}" style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:16px;border-bottom:1px solid rgba(242,237,228,.08);margin-bottom:16px;cursor:pointer">
+<div>
+<div style="font:500 15px/1.25 'Space Grotesk'">{{ h.name }}</div>
+<div style="height:6px"></div>
+<div style="font:400 11.5px/1.4 'Space Mono',monospace;color:#8A8177">{{ h.dims }}</div>
+<div style="height:5px"></div>
+<div style="font:400 12px/1.4 'Space Grotesk';color:#5C554E">{{ h.date }}</div>
+</div>
+<div style="font:700 11px/1.4 'Space Mono',monospace;letter-spacing:.08em;color:{{ h.color }};flex:none">{{ h.verdict }}</div>
+</div>
+</sc-for>
+<div style="height:14px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isSettings }}">
+<div style="padding:16px 24px 0">
+<div style="font:700 10px/1 'Space Mono',monospace;letter-spacing:.2em;color:#E0714C">SETTINGS</div>
+<div style="height:18px"></div>
+<div style="font:500 27px/1.1 'Space Grotesk';letter-spacing:-.025em">How we measure</div>
+<div style="height:26px"></div>
+<div style="font:700 9.5px/1 'Space Mono',monospace;letter-spacing:.16em;color:#5C554E">UNITS</div>
+<div style="height:12px"></div>
+<div style="display:flex;border:1px solid rgba(242,237,228,.18)">
+<div sc-camel-on-click="{{ setInches }}" style="flex:1;padding:13px;text-align:center;font:500 13px/1 'Space Grotesk';background:{{ inBg }};color:{{ inFg }};cursor:pointer">Inches</div>
+<div sc-camel-on-click="{{ setCm }}" style="flex:1;padding:13px;text-align:center;font:500 13px/1 'Space Grotesk';background:{{ cmBg }};color:{{ cmFg }};cursor:pointer">Centimetres</div>
+</div>
+<div style="height:26px"></div>
+<div style="font:700 9.5px/1 'Space Mono',monospace;letter-spacing:.16em;color:#5C554E">TOLERANCES</div>
+<div style="height:12px"></div>
+<div style="border-top:1px solid rgba(242,237,228,.12)">
+<sc-for list="{{ settingRows }}" as="s" hint-placeholder-count="4">
+<div sc-camel-on-click="{{ s.tap }}" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid rgba(242,237,228,.08);cursor:pointer">
+<div style="font:400 14px/1.3 'Space Grotesk'">{{ s.label }}</div>
+<div style="font:400 12.5px/1.3 'Space Mono',monospace;color:#8A8177">{{ s.value }}</div>
+</div>
+</sc-for>
+</div>
+<div style="height:26px"></div>
+<div sc-camel-on-click="{{ toPaywall }}" style="border:1px solid #E0714C;background:rgba(224,113,76,.10);padding:16px;cursor:pointer">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
+<div style="font:500 15px/1.2 'Space Grotesk'">Unlimited checks, forever</div>
+<div style="font:700 14px/1 'Space Mono',monospace;color:#E0714C">$4.99</div>
+</div>
+<div style="height:7px"></div>
+<div style="font:400 12.5px/1.45 'Space Grotesk';color:#8A8177">One payment. Saved profiles, every workaround, no subscription.</div>
+</div>
+<div style="height:30px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPaywall }}">
+<div style="padding:16px 24px 0;min-height:660px;display:flex;flex-direction:column;background:radial-gradient(80% 40% at 50% 0%,rgba(224,113,76,.16) 0%,transparent 70%)">
+<div sc-camel-on-click="{{ backFromPaywall }}" style="font:400 13px/1 'Space Grotesk';color:#E0714C;cursor:pointer">← Back</div>
+<div style="height:30px"></div>
+<div style="font:500 31px/1.06 'Space Grotesk';letter-spacing:-.03em;text-wrap:pretty">One return costs more than this app.</div>
+<div style="height:14px"></div>
+<div style="font:400 14.5px/1.55 'Space Grotesk';color:#8A8177;text-wrap:pretty">Sending a sofa back runs the retailer $55 to $108, and reverse logistics can hit 150% of the original delivery charge. You still wait either way.</div>
+<div style="height:28px"></div>
+<div style="display:grid;gap:10px">
+<sc-for list="{{ plans }}" as="p" hint-placeholder-count="3">
+<div sc-camel-on-click="{{ p.tap }}" style="border:1px solid {{ p.border }};background:{{ p.bg }};padding:17px;cursor:pointer">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
+<div style="font:500 16px/1.2 'Space Grotesk';color:{{ p.fg }}">{{ p.name }}</div>
+<div style="font:700 15px/1 'Space Mono',monospace;color:{{ p.fg }}">{{ p.price }}</div>
+</div>
+<div style="height:8px"></div>
+<div style="font:400 12.5px/1.5 'Space Grotesk';color:{{ p.sub }};text-wrap:pretty">{{ p.desc }}</div>
+<sc-if value="{{ p.showTag }}" hint-placeholder-val="{{ false }}">
+<div style="height:10px"></div>
+<div style="display:inline-block;font:700 9px/1 'Space Mono',monospace;letter-spacing:.1em;border:1px solid {{ p.border }};padding:5px 7px;color:{{ p.fg }}">{{ p.tag }}</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<div style="flex:1;min-height:20px"></div>
+<div sc-camel-on-click="{{ backFromPaywall }}" style="background:#F2EDE4;color:#0C0B0A;padding:18px;text-align:center;font:500 16px/1 'Space Grotesk';cursor:pointer;margin-top:22px">Unlock for $4.99</div>
+<div style="height:14px"></div>
+<div style="display:flex;justify-content:center;gap:20px;font:400 11px/1 'Space Grotesk';color:#5C554E;padding-bottom:34px"><div>Restore</div><div>Terms</div><div>Privacy</div></div>
+</div>
+</sc-if>
+
+</div>
+<sc-if value="{{ showTabs }}" hint-placeholder-val="{{ false }}">
+<div style="flex:none;border-top:1px solid rgba(242,237,228,.10);background:#0A0908;padding:12px 24px 30px;display:flex;justify-content:space-between">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+<div sc-camel-on-click="{{ t.tap }}" style="flex:1;text-align:center;cursor:pointer">
+<div style="font:700 10px/1.6 'Space Mono',monospace;letter-spacing:.12em;color:{{ t.color }}">{{ t.label }}</div>
+<div style="height:5px"></div>
+<div style="height:2px;width:20px;margin:0 auto;background:{{ t.bar }}"></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:900,&quot;height&quot;:1000}}">
+const TIGHT = 2.0;
+const OK = '#5FA97F', WARN = '#E0A94C', BAD = '#F0604A';
+const PX = 4.4;
+const ITEMS = [
+  { id: 'sofa', name: 'Grove 3-Seat Sofa', retailer: 'ARTICLE', l: 84, d: 38, h: 33, price: '$1,299', legs: 2.5 },
+  { id: 'love', name: 'Halden Loveseat', retailer: 'JOYBIRD', l: 61, d: 34, h: 29, price: '$899', legs: 2 },
+  { id: 'chair', name: 'Ilsa Armchair', retailer: 'WAYFAIR', l: 30, d: 28, h: 26, price: '$449', legs: 1.5 }
+];
+const ROUTE = [
+  { id: 1, name: 'Building lobby door', kind: 'door', kindLabel: 'DOORWAY', w: 36, ht: 84, note: 'Double door, one leaf held open' },
+  { id: 2, name: 'Service elevator', kind: 'car', kindLabel: 'ELEVATOR', w: 48, dp: 52, ceil: 90, doorW: 36, note: 'Pads on request, 5 min hold' },
+  { id: 3, name: 'Apartment front door', kind: 'door', kindLabel: 'DOORWAY', w: 34, ht: 80, note: 'Hinges removable, buys 1.5 in' },
+  { id: 4, name: 'Hallway corner', kind: 'corner', kindLabel: 'CORNER', w1: 40, w2: 36, note: 'Right angle, left turn, low ceiling light' },
+  { id: 5, name: 'Living room doorway', kind: 'door', kindLabel: 'OPENING', w: 30, ht: 80, note: 'Cased opening — no door to remove' }
+];
+const ONB = [
+  { title: 'Before it arrives, know it gets in.', body: 'Most furniture that goes back does not go back because it was ugly. It goes back because it would not turn the corner.',
+    facts: [{ k: '58%', v: 'of furniture returns come down to size and space, not looks. [1]' }, { k: '28%', v: 'of people avoid buying oversized items online at all. [2]' }], cta: 'Start' },
+  { title: 'Measure the route once.', body: 'Front door, elevator, the hallway corner, the doorway at the end. We keep all of it. Next time you buy a sofa there is nothing left to measure.',
+    facts: [{ k: '5cm', v: 'is the wiggle room the trade recommends. Below that we call it tight. [5]' }, { k: '2-6x', v: 'a year is how often this comes up once you own a home.' }], cta: 'Next' },
+  { title: 'Then we tell you plainly.', body: 'FITS, TIGHT, or WON\u2019T FIT — and which single measurement is the one standing in your way.',
+    facts: [{ k: 'WHY', v: 'every verdict names the blocker, the shortfall and the tilt angle.' }, { k: 'FIX', v: 'legs off, door off hinges, cushions out — with the inches each buys you.' }], cta: 'Set up my home' }
+];
+const HISTORY = [
+  { name: 'Grove 3-Seat Sofa', dims: '84.0 × 38.0 × 33.0', date: 'Today · Apartment 4B', verdict: "WON'T FIT", color: BAD },
+  { name: 'Halden Loveseat', dims: '61.0 × 34.0 × 29.0', date: 'Jul 28 · Apartment 4B', verdict: 'TIGHT', color: WARN },
+  { name: 'Ilsa Armchair', dims: '30.0 × 28.0 × 26.0', date: 'Jul 28 · Apartment 4B', verdict: 'FITS', color: OK },
+  { name: 'Ansel Wardrobe', dims: '71.0 × 24.0 × 79.0', date: 'Jun 14 · Apartment 4B', verdict: 'TIGHT', color: WARN }
+];
+const CP_KINDS = [
+  { id: 'door', label: 'Doorway', fields: [['Clear width', 'a'], ['Clear height', 'b']], note: 'MEASURE INSIDE THE TRIM' },
+  { id: 'corner', label: 'Hallway corner', fields: [['Corridor A', 'a'], ['Corridor B', 'b']], note: 'BOTH CORRIDOR WIDTHS' },
+  { id: 'stair', label: 'Stairwell', fields: [['Narrowest width', 'a'], ['Headroom', 'b']], note: 'AT THE TIGHTEST STEP' },
+  { id: 'elev', label: 'Elevator', fields: [['Car depth', 'a'], ['Door width', 'b']], note: 'CAR AND DOOR BOTH MATTER' }
+];
+
+class Component extends DCLogic {
+  state = {
+    screen: 'onboard', step: 0, units: 'in', tab: 'url',
+    itemId: null, pasted: false, custom: null,
+    cpKind: 'door', cpA: '', cpB: '', cpFocus: 'a',
+    manL: '', manD: '', manH: '', manFocus: 'd',
+    cp: 4, angle: 90, dragging: false
+  };
+
+  componentWillUnmount() { clearTimeout(this._t); }
+
+  go = (s) => () => this.setState({ screen: s });
+
+  fmt = (v, dp) => {
+    const n = this.state.units === 'in' ? v : v * 2.54;
+    const d = dp === undefined ? (this.state.units === 'in' ? 1 : 0) : dp;
+    return n.toFixed(d) + (this.state.units === 'in' ? ' in' : ' cm');
+  };
+  sgn = (v) => (v >= 0 ? '+' : '\u2212') + this.fmt(Math.abs(v));
+
+  item() {
+    if (this.state.custom) return this.state.custom;
+    return ITEMS.find((i) => i.id === this.state.itemId) || ITEMS[0];
+  }
+
+  ctrlPair(cp, it) {
+    const mc = Math.min(it.d, it.h);
+    if (cp.kind === 'door') return { open: cp.w, need: mc };
+    if (cp.kind === 'car') return { open: cp.doorW, need: mc };
+    return { open: Math.min(cp.w1, cp.w2), need: mc + Math.max(0, it.l - 72) * 0.1 };
+  }
+
+  evalCp(cp, it) {
+    const mc = Math.min(it.d, it.h);
+    let clear, note, orient;
+    if (cp.kind === 'door') {
+      clear = cp.w - mc;
+      const hyp = Math.sqrt(it.d * it.d + it.h * it.h);
+      if (it.d <= cp.w) orient = 'Goes through upright, no tilt needed.';
+      else if (it.h <= cp.w) {
+        const ang = Math.round((Math.acos(Math.min(1, cp.w / hyp)) * 180) / Math.PI);
+        orient = 'Must be turned on end — about ' + ang + '\u00b0 of tilt to clear the trim.';
+      } else orient = 'No orientation gets it through. Both cross-section sides are wider than the opening.';
+      note = clear < 0
+        ? 'Sweep the dial. Nothing gets below ' + this.fmt(mc) + ', and the opening is ' + this.fmt(cp.w) + '. There is no angle that works here — this is the checkpoint that decides the whole route.'
+        : 'Flat, it presents ' + this.fmt(it.d) + '. Turned on end it presents ' + this.fmt(mc) + ', which clears by ' + this.fmt(clear) + '. Get to the working angle before you lift.';
+    } else if (cp.kind === 'car') {
+      const diag = Math.sqrt(cp.w * cp.w + cp.dp * cp.dp);
+      const doorClear = cp.doorW - mc;
+      if (it.l <= diag) {
+        clear = Math.min(diag - it.l, doorClear);
+        orient = 'Lays flat on the diagonal.';
+        note = 'Lays flat on the car diagonal with ' + this.fmt(diag - it.l) + ' to spare.';
+      } else {
+        clear = Math.min(cp.ceil - it.l, doorClear);
+        orient = 'Will not lay flat — has to be stood upright in the car.';
+        note = 'At ' + this.fmt(it.l) + ' long it will not lay flat on a ' + this.fmt(diag) + ' diagonal. It has to be stood upright, and the car ceiling is ' + this.fmt(cp.ceil) + '. That works, but hold the doors and take your time.';
+      }
+    } else {
+      const inner = Math.min(cp.w1, cp.w2);
+      clear = inner - mc - Math.max(0, it.l - 72) * 0.1;
+      orient = 'Pivot on the long axis. Sliders under the feet, one person on each end.';
+      note = 'The pivot needs ' + this.fmt(mc + Math.max(0, it.l - 72) * 0.1) + ' against a narrow side of ' + this.fmt(inner) + '. Sliders under the feet, one person on each end, and swing the long axis into the wider corridor first.';
+    }
+    const status = clear < 0 ? "WON'T FIT" : clear < TIGHT ? 'TIGHT' : 'FITS';
+    const color = clear < 0 ? BAD : clear < TIGHT ? WARN : OK;
+    return { cp: cp, name: cp.name, clear: clear, status: status, color: color, note: note, orient: orient };
+  }
+
+  spec(cp) {
+    if (cp.kind === 'door') return this.fmt(cp.w) + ' wide \u00b7 ' + this.fmt(cp.ht) + ' tall';
+    if (cp.kind === 'car') return 'Car ' + this.fmt(cp.w) + ' \u00d7 ' + this.fmt(cp.dp) + ' \u00b7 door ' + this.fmt(cp.doorW);
+    return 'Corridors ' + this.fmt(cp.w1) + ' and ' + this.fmt(cp.w2);
+  }
+
+  need(a, it) {
+    const r = (a * Math.PI) / 180;
+    return it.d * Math.cos(r) + it.h * Math.sin(r);
+  }
+
+  setAngleFromEvent(e, el) {
+    const r = el.getBoundingClientRect();
+    const t = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    this.setState({ angle: Math.round(t * 90) });
+  }
+  dialDown = (e) => {
+    this._el = e.currentTarget;
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+    this.setState({ dragging: true });
+    this.setAngleFromEvent(e, e.currentTarget);
+  };
+  dialMove = (e) => { if (this.state.dragging && this._el) this.setAngleFromEvent(e, this._el); };
+  dialUp = () => this.setState({ dragging: false });
+
+  keyPress = (k) => () => {
+    const inCp = this.state.screen === 'addcp';
+    const f = inCp ? this.state.cpFocus : this.state.manFocus;
+    const map = inCp ? { a: 'cpA', b: 'cpB' } : { l: 'manL', d: 'manD', h: 'manH' };
+    const key = map[f];
+    let v = this.state[key] || '';
+    if (k === '\u232b') v = v.slice(0, -1);
+    else if (k === '.') { if (!v.includes('.')) v = (v || '0') + '.'; }
+    else if (v.replace('.', '').length < 4) v = v + k;
+    this.setState({ [key]: v });
+  };
+
+  runCheck = () => {
+    this.setState({ screen: 'computing' });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ screen: 'verdict' }), 1500);
+  };
+
+  runManual = () => {
+    const l = parseFloat(this.state.manL), d = parseFloat(this.state.manD), h = parseFloat(this.state.manH);
+    if (!(l > 0 && d > 0 && h > 0)) return;
+    const k = this.state.units === 'in' ? 1 : 1 / 2.54;
+    this.setState({ custom: { id: 'custom', name: 'Your item', retailer: 'MANUAL', l: l * k, d: d * k, h: h * k, legs: 2 }, screen: 'computing' });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ screen: 'verdict' }), 1500);
+  };
+
+  fixesFor(worst, it) {
+    const legs = it.legs || 2;
+    if (worst.clear < 0) return [
+      { n: '01', title: 'Strip it before you start', body: 'Legs and back cushions off. Do it in the hallway, not wedged in the frame.', gain: 'BUYS ' + this.fmt(legs), gainColor: OK },
+      { n: '02', title: 'Nothing to unscrew here', body: 'The last opening is cased with no door in it. Pulling the trim is a carpentry job, not a delivery-day fix.', gain: 'BUYS ' + this.fmt(0), gainColor: '#5C554E' },
+      { n: '03', title: 'Go in through the balcony', body: 'Your slider measures ' + this.fmt(60) + '. Two people and a lift over the rail. This is how this size usually gets in.', gain: 'CLEARS BY ' + this.fmt(60 - Math.min(it.d, it.h)), gainColor: OK },
+      { n: '04', title: 'Or take the two-seat', body: 'Same range, ' + this.fmt(29) + ' of cross-section. Clears every checkpoint on this route.', gain: 'CLEARS BY ' + this.fmt(1), gainColor: WARN }
+    ];
+    if (worst.clear < TIGHT) return [
+      { n: '01', title: 'Pull the legs first', body: 'Five minutes with a wrench beats twenty minutes stuck in a doorway.', gain: 'BUYS ' + this.fmt(legs), gainColor: OK },
+      { n: '02', title: 'Front door off its hinges', body: 'At ' + this.fmt(worst.clear) + ' of clearance you want the margin, and you will get it back on in a minute.', gain: 'BUYS ' + this.fmt(1.5), gainColor: OK },
+      { n: '03', title: 'Pad the jamb', body: 'You will touch the frame at this clearance. A moving blanket taped on is cheaper than paint.', gain: 'PROTECTS TRIM', gainColor: '#8A8177' }
+    ];
+    return [
+      { n: '01', title: 'Nothing needs doing', body: 'Tightest point is ' + worst.name.toLowerCase() + ' at ' + this.fmt(worst.clear) + '. Comfortable for two people carrying.', gain: 'NO ACTION', gainColor: OK },
+      { n: '02', title: 'Still walk it once', body: 'Coat hooks, radiators and hallway tables are the things our numbers cannot see.', gain: 'CLEAR THE PATH', gainColor: '#8A8177' }
+    ];
+  }
+
+  renderVals() {
+    const s = this.state, scr = s.screen, it = this.item();
+    const u = s.units === 'in' ? ' in' : ' cm';
+    const evals = ROUTE.map((c) => this.evalCp(c, it));
+    let worst = evals[0];
+    for (const e of evals) if (e.clear < worst.clear) worst = e;
+    const cur = evals[Math.min(s.cp, evals.length - 1)];
+    const cp = cur.cp;
+    const mc = Math.min(it.d, it.h);
+    const kindDef = CP_KINDS.find((k) => k.id === s.cpKind);
+    const onb = ONB[s.step];
+
+    const angle = s.angle;
+    const needV = cp.kind === 'door' ? this.need(angle, it) : 0;
+    const openV = cp.kind === 'door' ? cp.w : 0;
+    const overflow = needV > openV;
+    const jamb = cp.kind === 'door' ? (overflow ? BAD : needV > openV - TIGHT ? WARN : OK) : OK;
+    const bestAngle = it.h <= it.d ? 90 : 0;
+
+    const readoutFor = (e) => {
+      const c = e.cp;
+      const openLabel = c.kind === 'door' ? 'Opening' : c.kind === 'car' ? 'Car ceiling' : 'Narrow corridor';
+      const openVal = c.kind === 'door' ? c.w : c.kind === 'car' ? c.ceil : Math.min(c.w1, c.w2);
+      const needLabel = c.kind === 'car' ? 'Item upright' : 'Item presents';
+      const needVal = c.kind === 'car' ? it.l : mc + (c.kind === 'corner' ? Math.max(0, it.l - 72) * 0.1 : 0);
+      return [
+        { label: openLabel, value: this.fmt(openVal), color: '#F2EDE4' },
+        { label: needLabel, value: this.fmt(needVal), color: '#F2EDE4' },
+        { label: e.clear < 0 ? 'Short by' : 'Clearance', value: this.fmt(Math.abs(e.clear)), color: e.color },
+        { label: 'Verdict here', value: e.status, color: e.color }
+      ];
+    };
+
+    return {
+      isOnboard: scr === 'onboard', isHome: scr === 'home', isAddCp: scr === 'addcp', isItem: scr === 'item',
+      isComputing: scr === 'computing', isVerdict: scr === 'verdict', isAperture: scr === 'aperture',
+      isWhy: scr === 'why', isHistory: scr === 'history', isSettings: scr === 'settings', isPaywall: scr === 'paywall',
+      showTabs: scr === 'home' || scr === 'history' || scr === 'settings',
+
+      goHome: this.go('home'), toItem: this.go('item'), toAddCp: this.go('addcp'),
+      toWhy: this.go('why'), toVerdict: this.go('verdict'), toPaywall: this.go('paywall'),
+      backFromPaywall: () => this.setState({ screen: 'verdict' }),
+      toggleUnits: () => this.setState({ units: s.units === 'in' ? 'cm' : 'in' }),
+      unitBadge: s.units === 'in' ? 'INCHES' : 'CM',
+
+      onbTitle: onb.title, onbBody: onb.body, onbFacts: onb.facts, onbCta: onb.cta,
+      onbDots: ONB.map((_, i) => ({ bg: i === s.step ? '#E0714C' : 'rgba(242,237,228,.18)' })),
+      onbNext: () => (s.step < 2 ? this.setState({ step: s.step + 1 }) : this.setState({ screen: 'home' })),
+      skipOnb: this.go('home'),
+
+      routeList: ROUTE.map((c) => ({ name: c.name, kindLabel: c.kindLabel, spec: this.spec(c), note: c.note, tap: this.go('addcp') })),
+
+      cpKinds: CP_KINDS.map((k) => ({
+        label: k.label, tap: () => this.setState({ cpKind: k.id, cpFocus: 'a' }),
+        bg: k.id === s.cpKind ? '#F2EDE4' : 'transparent',
+        fg: k.id === s.cpKind ? '#0C0B0A' : '#F2EDE4',
+        border: k.id === s.cpKind ? '#F2EDE4' : 'rgba(242,237,228,.22)'
+      })),
+      cpFieldsLabel: kindDef.note,
+      cpFields: kindDef.fields.map((pair) => {
+        const f = pair[1], v = f === 'a' ? s.cpA : s.cpB;
+        return { label: pair[0], display: v ? v + u : '—', valColor: v ? '#F2EDE4' : '#5C554E', border: s.cpFocus === f ? '#E0714C' : 'rgba(242,237,228,.14)', tap: () => this.setState({ cpFocus: f }) };
+      }),
+      keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', '\u232b'].map((k) => ({ label: k, tap: this.keyPress(k) })),
+      saveCp: () => (s.cpA && s.cpB ? this.setState({ screen: 'home', cpA: '', cpB: '', cpFocus: 'a' }) : null),
+      saveCpLabel: s.cpA && s.cpB ? 'Save checkpoint' : 'Enter both measurements',
+      saveCpBg: s.cpA && s.cpB ? '#F2EDE4' : 'rgba(242,237,228,.06)',
+      saveCpFg: s.cpA && s.cpB ? '#0C0B0A' : '#5C554E',
+
+      isTabUrl: s.tab === 'url', isTabManual: s.tab === 'manual',
+      tabUrl: () => this.setState({ tab: 'url' }), tabManual: () => this.setState({ tab: 'manual' }),
+      tabUrlFg: s.tab === 'url' ? '#F2EDE4' : '#5C554E', tabUrlBorder: s.tab === 'url' ? '#E0714C' : 'transparent',
+      tabManFg: s.tab === 'manual' ? '#F2EDE4' : '#5C554E', tabManBorder: s.tab === 'manual' ? '#E0714C' : 'transparent',
+      urlText: s.pasted ? 'article.com/product/grove-3-seat-sofa' : 'Paste the product link',
+      urlColor: s.pasted ? '#F2EDE4' : '#5C554E',
+      pasteLabel: s.pasted ? 'Clear' : 'Paste',
+      doPaste: () => this.setState(s.pasted ? { pasted: false } : { pasted: true, itemId: 'sofa', custom: null }),
+      showExtract: s.pasted,
+      pickedName: it.name, pickedMeta: it.retailer + (it.price ? ' \u00b7 ' + it.price : ''),
+      pickedDims: [{ label: 'Length', value: this.fmt(it.l) }, { label: 'Depth', value: this.fmt(it.d) }, { label: 'Height', value: this.fmt(it.h) }],
+      itemChoices: ITEMS.map((i) => ({
+        name: i.name, retailer: i.retailer, dims: this.fmt(i.l) + ' \u00d7 ' + this.fmt(i.d) + ' \u00d7 ' + this.fmt(i.h),
+        tap: () => this.setState({ itemId: i.id, custom: null }),
+        bg: !s.custom && s.itemId === i.id ? 'rgba(224,113,76,.10)' : 'transparent',
+        border: !s.custom && s.itemId === i.id ? '#E0714C' : 'rgba(242,237,228,.14)'
+      })),
+      runCheck: this.runCheck,
+      runBg: s.itemId || s.custom ? '#E0714C' : 'rgba(242,237,228,.06)',
+      runFg: s.itemId || s.custom ? '#0C0B0A' : '#5C554E',
+
+      manFields: [['Length', 'l', s.manL], ['Depth', 'd', s.manD], ['Height', 'h', s.manH]].map((t) => ({
+        label: t[0], display: t[2] ? t[2] : '—', valColor: t[2] ? '#F2EDE4' : '#5C554E',
+        border: s.manFocus === t[1] ? '#E0714C' : 'rgba(242,237,228,.14)', tap: () => this.setState({ manFocus: t[1] })
+      })),
+      runManual: this.runManual,
+      runManBg: s.manL && s.manD && s.manH ? '#E0714C' : 'rgba(242,237,228,.06)',
+      runManFg: s.manL && s.manD && s.manH ? '#0C0B0A' : '#5C554E',
+
+      computeLine: 'Walking the route\u2026',
+      computeSteps: ROUTE.map((c, i) => ({ name: c.kindLabel, mark: i < 4 ? 'ok' : '\u2026', color: i < 4 ? '#8A8177' : '#E0714C' })),
+
+      itemName: it.name,
+      itemDims: this.fmt(it.l) + ' long \u00b7 ' + this.fmt(it.d) + ' deep \u00b7 ' + this.fmt(it.h) + ' tall \u00b7 ' + it.retailer,
+      verdictWord: worst.status, verdictColor: worst.color, verdictDelta: this.sgn(worst.clear),
+      verdictSub: worst.clear < 0
+        ? 'It gets four checkpoints deep and then stops ' + this.fmt(Math.abs(worst.clear)) + ' short at the ' + worst.name.toLowerCase() + '.'
+        : worst.clear < TIGHT
+          ? 'It goes in, but the ' + worst.name.toLowerCase() + ' leaves you only ' + this.fmt(worst.clear) + '.'
+          : 'Clear the whole way, tightest at the ' + worst.name.toLowerCase() + '.',
+      confidenceLine: 'Confidence high \u00b7 tolerance \u00b10.6 in on hand measurements',
+      whyCta: worst.clear < 0 ? 'Why it stops, and what to do' : worst.clear < TIGHT ? 'Why, and what to do' : 'What to watch for',
+
+      ribbon: evals.map((e, i) => {
+        const p = this.ctrlPair(e.cp, it);
+        return {
+          name: e.name, spec: this.spec(e.cp), delta: this.sgn(e.clear), status: e.status,
+          px: Math.round(p.open * 2.0), rail: e.color,
+          fill: e.clear < 0 ? 'rgba(240,96,74,.10)' : 'rgba(242,237,228,.03)',
+          tap: () => this.setState({ screen: 'aperture', cp: i, angle: bestAngle })
+        };
+      }),
+
+      cpIndexLabel: 'CHECKPOINT ' + (Math.min(s.cp, evals.length - 1) + 1) + ' OF ' + ROUTE.length,
+      cpName: cp.name, cpSpec: this.spec(cp),
+      isDoorCp: cp.kind === 'door', isCarCp: cp.kind === 'car', isCornerCp: cp.kind === 'corner',
+
+      itemW: Math.round(it.d * PX), itemH: Math.round(it.h * PX),
+      itemOffX: -Math.round((it.d * PX) / 2), itemOffY: -Math.round((it.h * PX) / 2),
+      openPx: Math.round(openV * PX), openOffX: -Math.round((openV * PX) / 2),
+      needPx: Math.round(needV * PX), needOffX: -Math.round((needV * PX) / 2),
+      jambColor: jamb,
+      angleDeg: angle, anglePct: Math.round((angle / 90) * 100),
+      needText: this.fmt(needV), openText: this.fmt(openV),
+      diagramCaption: overflow ? 'CROSS-SECTION OVERRUNS THE JAMBS BY ' + this.fmt(needV - openV).toUpperCase() : 'CROSS-SECTION CLEARS BY ' + this.fmt(openV - needV).toUpperCase(),
+      bestHint: cur.clear < 0 ? 'NO ANGLE CLEARS THIS OPENING' : 'BEST ANGLE ' + bestAngle + '\u00b0',
+      anglePresets: [{ label: 'Flat 0°', v: 0 }, { label: 'Tilt 45°', v: 45 }, { label: 'On end 90°', v: 90 }].map((p) => ({
+        label: p.label, tap: () => this.setState({ angle: p.v }),
+        bg: angle === p.v ? '#F2EDE4' : 'transparent',
+        fg: angle === p.v ? '#0C0B0A' : '#F2EDE4',
+        border: angle === p.v ? '#F2EDE4' : 'rgba(242,237,228,.22)'
+      })),
+      apertureNote: cur.note,
+
+      carW: Math.round((cp.w || 48) * 2.2), carD: Math.round((cp.dp || 52) * 2.2),
+      carItemLen: Math.round(it.l * 2.2), carItemDep: Math.round(it.d * 2.2),
+      cW1: Math.round((cp.w1 || 40) * 2.2),
+      cInnerVH: Math.round(206 - (cp.w2 || 36) * 2.2),
+      cInnerHW: Math.round(306 - (cp.w1 || 40) * 2.2),
+      cW1Label: this.fmt(cp.w1 || 40), cW2Label: this.fmt(cp.w2 || 36),
+      cornerItemLen: Math.round(it.l * 2.2), cornerItemDep: Math.round(it.d * 2.2),
+      cItemOffX: -Math.round((it.l * 2.2) / 2), cItemOffY: -Math.round((it.d * 2.2) / 2),
+
+      readout: scr === 'why' ? readoutFor(worst) : readoutFor(cur),
+      blockerHeading: worst.clear < 0 ? 'THE BLOCKER' : worst.clear < TIGHT ? 'THE TIGHT SPOT' : 'TIGHTEST POINT',
+      blockerName: worst.name,
+      fixes: this.fixesFor(worst, it),
+      toleranceNote: worst.orient + ' Hand measurements carry \u00b10.6 in either way, which is why we call anything under ' + this.fmt(TIGHT) + ' tight rather than fine.',
+
+      historyRows: HISTORY.map((h) => ({ name: h.name, dims: h.dims + (s.units === 'in' ? ' in' : ''), date: h.date, verdict: h.verdict, color: h.color, tap: this.go('verdict') })),
+
+      setInches: () => this.setState({ units: 'in' }), setCm: () => this.setState({ units: 'cm' }),
+      inBg: s.units === 'in' ? '#F2EDE4' : 'transparent', inFg: s.units === 'in' ? '#0C0B0A' : '#F2EDE4',
+      cmBg: s.units === 'cm' ? '#F2EDE4' : 'transparent', cmFg: s.units === 'cm' ? '#0C0B0A' : '#F2EDE4',
+      settingRows: [
+        { label: 'Home profiles', value: '1 saved', tap: this.go('home') },
+        { label: 'Measurement tolerance', value: '\u00b10.6 in', tap: this.go('settings') },
+        { label: 'Warn below', value: this.fmt(TIGHT), tap: this.go('settings') },
+        { label: 'Retailers we can read', value: '5', tap: this.go('settings') }
+      ],
+
+      plans: [
+        { name: 'Free', price: '$0', desc: 'One full check and verdict. Nothing saved.', fg: '#8A8177', sub: '#5C554E', bg: 'transparent', border: 'rgba(242,237,228,.14)', showTag: false, tag: '', tap: this.go('verdict') },
+        { name: 'Lifetime', price: '$4.99', desc: 'Unlimited checks, saved home profile, every workaround. One payment, no subscription.', fg: '#F2EDE4', sub: '#8A8177', bg: 'rgba(224,113,76,.10)', border: '#E0714C', showTag: true, tag: 'WHAT MOST PEOPLE PICK', tap: this.go('verdict') },
+        { name: 'Pro', price: '$19/mo', desc: 'Multiple properties, shareable crew dockets, team seats. For movers and designers.', fg: '#8A8177', sub: '#5C554E', bg: 'transparent', border: 'rgba(242,237,228,.14)', showTag: true, tag: 'COMING LATER', tap: this.go('verdict') }
+      ],
+
+      tabs: [
+        { label: 'HOME', tap: this.go('home'), color: scr === 'home' ? '#F2EDE4' : '#5C554E', bar: scr === 'home' ? '#E0714C' : 'transparent' },
+        { label: 'HISTORY', tap: this.go('history'), color: scr === 'history' ? '#F2EDE4' : '#5C554E', bar: scr === 'history' ? '#E0714C' : 'transparent' },
+        { label: 'SETTINGS', tap: this.go('settings'), color: scr === 'settings' ? '#F2EDE4' : '#5C554E', bar: scr === 'settings' ? '#E0714C' : 'transparent' }
+      ]
+    };
+  }
+}
+</script>
+
+
+</body></html>

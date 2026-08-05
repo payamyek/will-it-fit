@@ -1,7 +1,8 @@
 import type { Checkpoint, Item } from '../types';
 
 /**
- * Permanent regression fixture. Both design prototypes use this route and
+ * Permanent regression fixture. The design prototype
+ * (docs/design/prototype/Will It Fit FINAL.dc.html) uses this route and
  * item set, tuned so the story lands: comfortable start, two tight spots,
  * one hard stop at the last opening. See AGENTS.md's geometry engine
  * section for the expected checkpoint-by-checkpoint numbers.

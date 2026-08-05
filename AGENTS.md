@@ -29,7 +29,7 @@ Check the versioned docs. Do not guess an API.
 | [`docs/PRD.md`](docs/PRD.md) | Any question about scope, pricing, users, risks, or *why*. Product decisions come from here. |
 | [`docs/design/HANDOFF.md`](docs/design/HANDOFF.md) | **Before building any screen.** Screen-by-screen specs, interactions, state shape, copy notes. |
 | [`docs/design/TOKENS.md`](docs/design/TOKENS.md) | Distilled palette + type scale. Inlined below. |
-| `docs/design/prototype/*.dc.html` | Visual reference. Serve the folder and open in a browser. |
+| `docs/design/prototype/Will It Fit FINAL.dc.html` | **The** visual reference — complete 12-screen flow. Serve the folder and open in a browser. |
 
 @docs/design/TOKENS.md
 
@@ -47,14 +47,17 @@ verbatim into a standalone module. See below.
 
 ## Visual direction: V2 "Aperture"
 
-We are shipping **V2 Aperture** — the dark blueprint direction. Near-black ground,
+We are shipping **Aperture** — the dark blueprint direction. Near-black ground,
 hairline grid, squared corners, live tilt dial and to-scale drawings.
 
-V2's prototype only covers 5 screens (cover → route → aperture → fix → paywall).
-**V1 "Route Ledger" has the complete 11-screen flow.** When a screen exists only in
-V1 (onboarding, home profile, add checkpoint, item entry, computing, history,
-settings), take V1's structure, copy and behaviour and re-skin it into the Aperture
-palette. Do not invent flows — they are already specified in `HANDOFF.md`.
+`Will It Fit FINAL.dc.html` is the single design of record and covers the **whole
+flow in Aperture**: onboarding, home profile, add checkpoint (door / elevator /
+corner / stair), item entry (URL + manual), computing, verdict, aperture, why,
+history, settings, paywall. There is no longer a second direction to reconcile —
+the old V1 "Route Ledger" and 5-screen V2 prototypes have been deleted.
+
+Where `HANDOFF.md` still discusses V1 vs V2, it predates this file: **the FINAL
+prototype wins.** Do not invent flows — they are specified in `HANDOFF.md`.
 
 The centrepiece is the **tilt dial** on the aperture screen. It is the interaction
 the whole design is built around. Get it right.
@@ -144,7 +147,7 @@ upright in the car"* — and must surface as a sentence, not just a number.
 
 ### Corner — ⚠ PLACEHOLDER, DO NOT SHIP
 
-The prototypes use a monotone fudge chosen to produce plausible demo numbers:
+The prototype uses a monotone fudge chosen to produce plausible demo numbers:
 
 ```ts
 // ⚠ NOT the closed form. Demo only.
@@ -190,7 +193,7 @@ single word.
 
 ### Regression fixture
 
-Keep this as a permanent test. Both prototypes use it, tuned so the story lands:
+Keep this as a permanent test. The prototype uses it, tuned so the story lands:
 comfortable start, two tight spots, one hard stop at the last opening.
 
 **Route — "Apartment 4B"**
