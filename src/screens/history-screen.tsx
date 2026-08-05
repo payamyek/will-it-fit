@@ -22,7 +22,7 @@ export function HistoryScreen({ entries, units, onSelect }: HistoryScreenProps) 
 
         {entries.length === 0 ? (
           <ThemedText type="body" themeColor="muted">
-            Checks you save from the Why screen show up here.
+            Checks you run show up here automatically.
           </ThemedText>
         ) : (
           entries.map((entry) => {

@@ -2,7 +2,6 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { STATUS_COLOR } from '@/components/ui/status-pill';
-import { Button } from '@/components/ui/button';
 import { MeasurementText } from '@/components/ui/measurement-text';
 import { ThemedText } from '@/components/themed-text';
 import { Colors, Spacing } from '@/constants/theme';
@@ -17,11 +16,9 @@ type WhyScreenProps = {
   checkpoints: SavedCheckpoint[];
   units: Units;
   onBack: () => void;
-  onSave: () => void;
-  saved: boolean;
 };
 
-export function WhyScreen({ item, checkpoints, units, onBack, onSave, saved }: WhyScreenProps) {
+export function WhyScreen({ item, checkpoints, units, onBack }: WhyScreenProps) {
   const evaluations = evaluateRoute(item, checkpoints);
   const blocker = worstOf(evaluations);
   const blockerName = (blocker.checkpoint as SavedCheckpoint).name;
@@ -90,8 +87,6 @@ export function WhyScreen({ item, checkpoints, units, onBack, onSave, saved }: W
             </View>
           ))}
         </View>
-
-        <Button label={saved ? 'Saved to history' : 'Save this check'} variant="outline" onPress={onSave} disabled={saved} />
 
         <ThemedText type="caption" themeColor="faint" style={styles.disclaimer}>
           {DISCLAIMER}
